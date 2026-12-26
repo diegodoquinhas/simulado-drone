@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulado piloto de drone</title>
+<meta name="claude:search" content="Simulado interativo de 20 questões de múltipla escolha para estudar para a prova teórica de piloto remoto de drone da ANAC, com base no RBAC nº 100. A pessoa toca uma alternativa, vê na hora se acertou e lê uma explicação curta; no fim aparece o placar e um botão para refazer. Visual de céu azul com um drone desenhado no topo e destaques em laranja. Também pode ser chamado de quiz, teste de treino ou questionário de drones.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f4f8fb,#0b1a26);
+--card:light-dark(#ffffff,#122636);
+--ink:light-dark(#0f2433,#e8f1f7);
+--soft:light-dark(#4a6274,#a9bfcf);
+--line:light-dark(#d5e2ea,#22394b);
+--sky1:light-dark(#7fc4ec,#0e3550);
+--sky2:light-dark(#d8eefa,#1a4d6e);
+--acc:#f26a1b;
+--ok:light-dark(#0f7a3e,#4cd28a);
+--okbg:light-dark(#e3f5ea,#103326);
+--bad:light-dark(#b3261e,#ff8a80);
+--badbg:light-dark(#fde8e6,#3a1714)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Overpass,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+.band{padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:760px;margin:0 auto}
+header{background:linear-gradient(180deg,var(--sky1),var(--sky2));padding-top:20px;padding-bottom:0;overflow:hidden}
+header .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:12px;align-items:end}
+h1{font-weight:800;font-size:clamp(30px,6vw,46px);line-height:1.05;margin:8px 0 10px;color:light-dark(#0a2233,#f2f8fc)}
+header p{margin:0 0 22px;color:light-dark(#173a50,#cfe3f0);font-size:16px}
+header svg{width:100%;height:auto;display:block}
+@media(max-width:560px){header .wrap{grid-template-columns:1fr}header svg{max-height:170px;margin-top:-6px}header p{margin-bottom:6px}}
+.bar{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line);padding-top:10px;padding-bottom:10px}
+.bar .wrap{display:flex;gap:14px;align-items:center;flex-wrap:wrap;font-size:15px}
+.track{flex:1 1 160px;height:10px;border-radius:6px;background:var(--line);overflow:hidden}
+.fill{height:100%;width:0;background:var(--acc);transition:width .3s}
+.bar b{font-weight:800}
+main{padding-top:20px;padding-bottom:20px}
+.how{color:var(--soft);margin:0 0 18px;font-size:15px}
+.q{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px}
+.tag{font-size:13px;color:var(--acc);font-weight:800;margin:0 0 4px}
+.q h2{font-size:18px;line-height:1.35;margin:0 0 14px;font-weight:600}
+.opts{display:grid;gap:8px}
+.opt{display:flex;gap:10px;align-items:flex-start;width:100%;min-height:48px;text-align:left;font:inherit;color:inherit;background:transparent;border:1.5px solid var(--line);border-radius:10px;padding:11px 12px;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--acc)}
+.opt:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.opt:disabled{cursor:default}
+.let{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:14px;background:var(--line)}
+.opt.right{border-color:var(--ok);background:var(--okbg)}
+.opt.right .let{background:var(--ok);color:var(--card)}
+.opt.wrong{border-color:var(--bad);background:var(--badbg)}
+.opt.wrong .let{background:var(--bad);color:var(--card)}
+.exp{margin-top:12px;padding:12px 14px;border-radius:10px;background:var(--bg);font-size:15px}
+.exp strong{display:block;margin-bottom:2px}
+.exp.ok strong{color:var(--ok)}.exp.no strong{color:var(--bad)}
+#fim{background:var(--card);border:2px solid var(--acc);border-radius:16px;padding:22px;text-align:center;margin-top:8px}
+#fim .big{font-size:52px;font-weight:800;line-height:1;margin:6px 0}
+#fim p{margin:6px 0}
+button.main{font:inherit;font-weight:800;font-size:17px;min-height:48px;padding:10px 26px;border-radius:12px;border:0;background:var(--acc);color:#fff;cursor:pointer;margin-top:12px}
+button.main:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+footer{border-top:1px solid var(--line);padding-top:20px;padding-bottom:32px;color:var(--soft);font-size:14px}
+footer a{color:inherit}
+footer p{margin:0 0 8px}
+@media(prefers-reduced-motion:reduce){.fill{transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="band">
+ <div class="wrap">
+  <div>
+   <h1>Simulado da prova de piloto de drone</h1>
+   <p>20 questões de treino sobre o RBAC nº 100 da ANAC. Toque na alternativa, veja se acertou e leia a explicação.</p>
+  </div>
+  <svg viewBox="0 0 320 200" role="img" aria-label="Desenho de um drone quadricóptero voando entre nuvens">
+   <ellipse cx="60" cy="70" rx="46" ry="16" fill="#fff" opacity=".55"/>
+   <ellipse cx="90" cy="60" rx="30" ry="14" fill="#fff" opacity=".55"/>
+   <ellipse cx="268" cy="40" rx="40" ry="12" fill="#fff" opacity=".45"/>
+   <ellipse cx="170" cy="192" rx="70" ry="8" fill="#0a2233" opacity=".18"/>
+   <g>
+    <rect x="70" y="92" width="180" height="8" rx="4" fill="#2c3e4c"/>
+    <rect x="70" y="92" width="180" height="3" rx="1.5" fill="#56707f"/>
+    <rect x="76" y="78" width="8" height="18" rx="2" fill="#2c3e4c"/>
+    <rect x="236" y="78" width="8" height="18" rx="2" fill="#2c3e4c"/>
+    <ellipse cx="80" cy="76" rx="44" ry="5" fill="#c9d6de" opacity=".85"/>
+    <ellipse cx="240" cy="76" rx="44" ry="5" fill="#c9d6de" opacity=".85"/>
+    <circle cx="80" cy="76" r="5" fill="#f26a1b"/>
+    <circle cx="240" cy="76" r="5" fill="#f26a1b"/>
+    <path d="M122 88 Q160 70 198 88 L204 120 Q160 134 116 120 Z" fill="#e9eef2"/>
+    <path d="M116 120 Q160 134 204 120 L202 112 Q160 124 118 112 Z" fill="#b9c7d0"/>
+    <path d="M130 90 Q160 78 190 90" stroke="#fff" stroke-width="3" fill="none"/>
+    <rect x="150" y="104" width="20" height="6" rx="3" fill="#f26a1b"/>
+    <rect x="152" y="128" width="16" height="10" rx="3" fill="#2c3e4c"/>
+    <circle cx="160" cy="146" r="11" fill="#1d2a33"/>
+    <circle cx="160" cy="146" r="5" fill="#3d6d8c"/>
+    <circle cx="157" cy="143" r="1.6" fill="#cfe6f3"/>
+    <path d="M128 124 L118 160 M192 124 L202 160" stroke="#2c3e4c" stroke-width="5" stroke-linecap="round"/>
+    <path d="M108 160 H128 M192 160 H212" stroke="#2c3e4c" stroke-width="5" stroke-linecap="round"/>
+   </g>
+  </svg>
+ </div>
+</header>
+
+<div class="bar band" aria-live="polite">
+ <div class="wrap">
+  <span>Respondidas <b id="nResp">0</b>/<span id="nTot">20</span></span>
+  <div class="track" aria-hidden="true"><div class="fill" id="fill"></div></div>
+  <span>Acertos <b id="nOk">0</b></span>
+ </div>
+</div>
+
+<main class="band">
+ <div class="wrap">
+  <p class="how">Questões escritas para treino, sobre os mesmos assuntos da prova. As alternativas mudam de ordem a cada tentativa, para ninguém decorar a letra. Meta sugerida: 14 de 20 (70%).</p>
+  <div id="lista"></div>
+  <section id="fim" hidden>
+   <p>Seu resultado</p>
+   <div class="big" id="placar">0/20</div>
+   <p id="msg"></p>
+   <button class="main" id="refazer" type="button">Refazer o simulado</button>
+  </section>
+ </div>
+</main>
+
+<footer class="band">
+ <div class="wrap">
+  <p>Material de estudo para a prova teórica de piloto remoto de drone. Não é material oficial da ANAC e não traz questões da prova real.</p>
+  <p>Base: RBAC nº 100 (Resolução ANAC nº 805, de 15 de junho de 2026) e a página de serviço do DECEA para solicitar voo de drones. Antes de voar, confira sempre o texto em vigor: <a href="https://pergamum.anac.gov.br/arquivos/RBAC100EMD00.pdf">RBAC nº 100 no site da ANAC</a> e <a href="https://www.gov.br/pt-br/servicos/solicitar-autorizacao-para-voo-de-aeronaves-remotamente-pilotadas">serviço SARPAS do DECEA</a>.</p>
+ </div>
+</footer>
+
+<script>
+{
+const Q = [
+ {t:"Papel da ANAC",
+  q:"Qual órgão faz as regras do uso civil de drones no Brasil, como o cadastro da aeronave, o exame teórico do piloto e as autorizações de operação?",
+  o:["ANAC (Agência Nacional de Aviação Civil)","DECEA (Departamento de Controle do Espaço Aéreo)","Anatel (Agência Nacional de Telecomunicações)","Polícia Federal","Prefeitura do município onde será o voo"],
+  e:"A ANAC regulamenta e fiscaliza o uso civil de drones, hoje pelo RBAC nº 100: cadastro da aeronave, exame do piloto e autorizações. O DECEA cuida do espaço aéreo e a Anatel, dos equipamentos de rádio."},
+ {t:"Papel do DECEA",
+  q:"A equipe vai voar e precisa pedir acesso ao espaço aéreo. Onde se faz esse pedido?",
+  o:["No SARPAS, sistema do DECEA","No SISANT, sistema da ANAC","Na Anatel, ao homologar o rádio","No aeroporto mais próximo, por telefone","Não existe pedido de acesso ao espaço aéreo para drones"],
+  e:"O SARPAS é o sistema do DECEA (Comando da Aeronáutica) para pedir acesso ao espaço aéreo. Para pedir voos nele, a aeronave precisa estar cadastrada na ANAC, com o certificado de cadastro."},
+ {t:"Cadastro da aeronave",
+  q:"Sobre o cadastro do drone na ANAC, qual afirmação está correta?",
+  o:["O cadastro vale 24 meses, fica ligado a um CPF ou CNPJ e o número precisa estar legível no drone","O cadastro vale para sempre depois de feito","Só drones com mais de 25 kg precisam de cadastro","O número de cadastro fica só no celular do piloto","O cadastro é feito no SARPAS e dispensa a ANAC"],
+  e:"Pelo RBAC 100, a aeronave é cadastrada na ANAC e vinculada a uma pessoa com CPF ou CNPJ. O cadastro vale 24 meses, e o número deve ficar legível, fixado na fuselagem ou em compartimento de fácil acesso."},
+ {t:"Piloto em comando",
+  q:"Durante uma vistoria, o coordenador pede para estender o voo. O piloto vê a bateria baixa e o vento aumentando. Quem tem a palavra final sobre continuar ou encerrar o voo?",
+  o:["O piloto remoto em comando","O coordenador da equipe","O dono do drone, mesmo que não esteja no local","Quem solicitou a vistoria","O fabricante, pelo aplicativo"],
+  e:"O piloto remoto em comando é diretamente responsável pela condução segura e tem a autoridade final sobre a operação, inclusive sobre início, continuidade e término do voo."},
+ {t:"Voo automático",
+  q:"O drone vai fazer um mapeamento por pontos programados no aplicativo. O que o regulamento exige nesse tipo de voo?",
+  o:["O piloto fica na estação de pilotagem e precisa poder intervir em qualquer fase do voo","Com o voo programado, o piloto pode se afastar do controle","O voo programado dispensa piloto com exame","Basta conferir o resultado no fim da missão","O drone só pode voar programado à noite"],
+  e:"Mesmo com rota programada, o piloto deve estar na estação durante todas as fases do voo, e precisa ser possível ele intervir a qualquer momento. Programar a rota não tira a responsabilidade do piloto."},
+ {t:"Um drone por vez",
+  q:"Em regra, quantos drones um mesmo piloto remoto pode operar ao mesmo tempo?",
+  o:["Um, salvo autorização da ANAC","Dois, se forem do mesmo modelo","Até três na categoria aberta","Quantos o controle conseguir conectar","Nenhum limite, desde que em VLOS"],
+  e:"Pela regra geral do RBAC 100, um piloto opera uma aeronave por vez. Operar mais de uma ao mesmo tempo só com autorização."},
+ {t:"Antes de decolar",
+  q:"Antes de decolar, o que o piloto precisa garantir sobre a bateria?",
+  o:["Que há carga suficiente para fazer o voo e pousar em segurança no local previsto, contando com o vento e as condições conhecidas","Que a bateria está acima de 50%, sempre","Que há uma bateria reserva no carro","Que o aplicativo não mostra alerta, sem precisar pensar no vento","Nada, o drone volta sozinho quando a bateria acaba"],
+  e:"O piloto só pode iniciar a operação se houver autonomia suficiente, considerando vento e demais condições conhecidas, para voar e pousar com segurança no local previsto. O retorno automático ajuda, mas não substitui esse planejamento."},
+ {t:"Limites do equipamento",
+  q:"O drone da equipe não tem proteção contra água e começa uma garoa durante a vistoria. Qual é a conduta mais segura?",
+  o:["Pousar assim que possível, respeitando os limites do manual do fabricante","Continuar, porque garoa fraca não faz diferença","Subir mais para sair da chuva","Voar mais rápido para terminar logo","Continuar e secar o drone depois do pouso"],
+  e:"O piloto só pode voar com a aeronave em condições seguras e deve interromper o voo assim que possível se algo comprometer a segurança. Chuva, vento acima do limite, raios e frio (que reduz a carga das baterias) pedem atenção ao manual."},
+ {t:"VLOS",
+  q:"O piloto acompanha o drone só pela tela do controle, e o drone já está fora da vista dele, atrás de um prédio. Isso é voo VLOS?",
+  o:["Não. VLOS exige contato visual direto com o drone, e olhar a tela não conta","Sim, porque a câmera mostra o caminho","Sim, desde que o sinal esteja forte","Sim, se o drone estiver abaixo de 120 m","Depende só da distância em linha reta"],
+  e:"VLOS é o voo em que o piloto mantém contato visual direto com o drone, sem observadores. Acompanhar pela tela não é contato visual direto. Sem observador, esse voo passa a ser BVLOS."},
+ {t:"EVLOS e observador",
+  q:"Num voo EVLOS, um colega ajuda como observador do drone. Ele pode usar binóculos para acompanhar o voo?",
+  o:["Não. O observador mantém contato visual direto, sem equipamentos, exceto lentes corretivas","Sim, binóculos são o equipamento padrão do observador","Sim, se o binóculo tiver zoom de até 10 vezes","Sim, ou pode acompanhar pela tela do celular","O observador não precisa ver o drone, só avisar o piloto"],
+  e:"No EVLOS, o piloto não vê o drone diretamente e conta com observadores. Pelo RBAC 100, o observador mantém contato visual direto com a aeronave, sem equipamentos, a não ser óculos ou lentes corretivas."},
+ {t:"Tráfego aéreo",
+  q:"Num voo VLOS, um helicóptero se aproxima da área. De quem é a responsabilidade de evitar a colisão do drone?",
+  o:["Do piloto remoto, que deve manter separação e desviar","Do piloto do helicóptero, sempre","Do controle de tráfego aéreo","Do sistema anticolisão do drone, se houver","De ninguém, o espaço é compartilhado"],
+  e:"Na definição do RBAC 100, no voo VLOS o piloto remoto assume a separação de outras aeronaves e a evitação de colisões. Diante de tráfego aéreo, o drone é quem cede: desça, afaste ou pouse."},
+ {t:"BVLOS",
+  q:"A equipe quer voar além da linha de visada (BVLOS) para acompanhar uma cheia ao longo de um canal. Em qual categoria esse voo se encaixa?",
+  o:["Específica, com cenário padrão da ANAC ou autorização operacional","Aberta, se o drone tiver menos de 25 kg","Aberta, se a missão for de emergência","Não precisa de categoria, por ser órgão público","Certificada, obrigatoriamente"],
+  e:"A categoria aberta só admite voo VLOS ou EVLOS. Um voo BVLOS não atende esse requisito e vai para a categoria específica, que exige seguir um cenário padrão publicado pela ANAC ou ter autorização operacional."},
+ {t:"Categoria aberta",
+  q:"Qual destas operações se encaixa na categoria aberta?",
+  o:["Drone de 6 kg, em VLOS, a 80 m de altura, longe de pessoas não envolvidas","Drone de 30 kg, em VLOS, a 50 m de altura","Drone de 2 kg, a 150 m de altura, em VLOS","Drone de 1 kg, fora da vista, a 60 m de altura","Drone de 5 kg, em VLOS, sobre uma multidão"],
+  e:"A categoria aberta vale para drones de até 25 kg, em VLOS ou EVLOS, até 120 m acima do solo e em áreas distantes de pessoas não envolvidas e não anuentes. As outras alternativas falham em peso, altura, visada ou distância de pessoas."},
+ {t:"Distância de terceiros",
+  q:"Na categoria aberta, qual é a distância horizontal mínima de pessoas não envolvidas na operação?",
+  o:["30 metros, salvo se houver barreira física suficiente","5 metros","10 metros","100 metros, sempre","Não existe distância mínima"],
+  e:"O RBAC 100 define área distante de terceiros com distância horizontal mínima de 30 m. Ela pode ser dispensada se houver uma barreira mecânica suficientemente forte entre o drone e as pessoas."},
+ {t:"Pessoa anuente",
+  q:"Um morador diz que não se importa se o drone passar perto dele. O que transforma essa pessoa em pessoa anuente?",
+  o:["Ela concordar expressamente com o voo perto dela, por sua conta e risco","Ela estar dentro da própria casa","Ela não reclamar na hora","Ela ser maior de 18 anos","Ela morar na área atingida"],
+  e:"Pessoa anuente é quem não participa da operação, mas concorda expressamente, por sua conta e risco, com o drone voando perto dela. A ANAC alerta que isso não garante um nível aceitável de risco."},
+ {t:"Avaliação de risco",
+  q:"Na categoria aberta, como fica a avaliação de risco da operação?",
+  o:["É exigida para cada cenário e precisa ter sido atualizada nos últimos 12 meses","Só é exigida na categoria certificada","Basta fazer uma vez na vida do drone","É feita pelo DECEA no SARPAS","Nunca é exigida para órgão público"],
+  e:"O RBAC 100 pede avaliação de risco para cada cenário da categoria aberta, atualizada nos 12 meses anteriores à operação. Ela fica facultativa quando o voo é a mais de 150 m de pessoas não envolvidas e não anuentes, ou com barreira adequada."},
+ {t:"Categoria específica e SORA",
+  q:"O que é a SORA, muito citada quando a operação vai para a categoria específica?",
+  o:["Uma metodologia de avaliação do risco da operação, que olha o risco no solo e no ar e indica medidas para reduzi-lo","Um modelo de drone homologado pela ANAC","O sistema do DECEA para pedir voo","Uma licença de piloto da categoria aberta","Um seguro obrigatório para drones"],
+  e:"A SORA (avaliação de risco de operações específicas) é uma metodologia internacional para analisar o risco de um voo, no solo e no ar, e definir mitigações. Na categoria específica, a autorização da ANAC se baseia nesse tipo de análise de risco, quando não há cenário padrão."},
+ {t:"Categoria certificada",
+  q:"Em que situação o RBAC 100 coloca a operação na categoria certificada?",
+  o:["No transporte de artigos perigosos de alto risco a terceiros, ou quando o risco não pode ser reduzido sem certificação","Sempre que o voo for à noite","Quando o drone pesar mais de 2 kg","Quando o piloto tiver menos de 18 anos","Em qualquer voo de órgão público"],
+  e:"A categoria certificada é a de maior risco: transporte de artigos perigosos que possam causar alto risco a terceiros, ou quando a ANAC conclui que o risco não pode ser mitigado sem certificação. Nela o projeto do drone passa por certificação de tipo."},
+ {t:"Carga proibida",
+  q:"Na categoria aberta, o que NÃO pode ser transportado no drone?",
+  o:["Um animal, mesmo pequeno","A bateria de lítio que alimenta o próprio drone","A câmera presa ao drone","Os equipamentos exigidos a bordo","Nenhum item, tudo é proibido"],
+  e:"Na categoria aberta é proibido transportar pessoas, animais e artigos perigosos. As baterias de lítio dos equipamentos usados no voo e os itens exigidos a bordo estão entre as exceções."},
+ {t:"Exame do piloto",
+  q:"O que o RBAC 100 exige de todo piloto remoto?",
+  o:["Aprovação no exame de conhecimento teórico da ANAC","Curso presencial em escola credenciada","Licença de piloto de avião","Exame médico anual","Nada, basta ter mais de 18 anos"],
+  e:"Todo piloto remoto precisa ser aprovado no exame teórico da ANAC. O regulamento não exige curso específico. Menores de 18 anos podem pilotar acompanhados o tempo todo por piloto maior de idade responsável."}
+];
+
+const $ = id => document.getElementById(id);
+const L = "abcde";
+const shuf = n => { const a=[...Array(n).keys()]; for(let i=n-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; };
+let S;
+
+function fresh(){ return {ord:Q.map(x=>shuf(x.o.length)), ans:Q.map(()=>null)}; }
+
+function render(){
+ $("nTot").textContent = Q.length;
+ $("lista").innerHTML = Q.map((x,i)=>`
+  <article class="q" id="q${i}">
+   <p class="tag">Questão ${i+1} · ${x.t}</p>
+   <h2>${x.q}</h2>
+   <div class="opts">${S.ord[i].map((k,p)=>`<button class="opt" type="button" id="o${i}-${p}" data-q="${i}" data-k="${k}"><span class="let">${L[p]}</span><span>${x.o[k]}</span></button>`).join("")}</div>
+   <div class="slot"></div>
+  </article>`).join("");
+ Q.forEach((x,i)=>{ if(S.ans[i]!==null) mark(i); });
+ tally();
+}
+
+function mark(i){
+ const box=$("q"+i), pick=S.ans[i], ok=pick===0;
+ box.querySelectorAll(".opt").forEach(b=>{
+  const k=+b.dataset.k; b.disabled=true;
+  if(k===0) b.classList.add("right");
+  else if(k===pick) b.classList.add("wrong");
+ });
+ box.querySelector(".slot").innerHTML=`<div class="exp ${ok?"ok":"no"}"><strong>${ok?"Certo!":"Não foi dessa vez."}</strong>${Q[i].e}</div>`;
+}
+
+function tally(){
+ const done=S.ans.filter(a=>a!==null).length, ok=S.ans.filter(a=>a===0).length;
+ $("nResp").textContent=done; $("nOk").textContent=ok;
+ $("fill").style.width=(done/Q.length*100)+"%";
+ const end=done===Q.length;
+ $("fim").hidden=!end;
+ if(end){
+  $("placar").textContent=`${ok}/${Q.length}`;
+  const pct=Math.round(ok/Q.length*100);
+  $("msg").textContent = pct>=70
+   ? `${pct}% de acertos. Você está acima da meta de 70%. Releia as explicações das que errou e faça de novo para fixar.`
+   : `${pct}% de acertos. Ainda abaixo da meta de 70%. Releia as explicações e refaça: as alternativas vão mudar de ordem.`;
+ }
+}
+
+$("lista").addEventListener("click",ev=>{
+ const b=ev.target.closest(".opt"); if(!b||b.disabled) return;
+ const i=+b.dataset.q; S.ans[i]=+b.dataset.k; mark(i); tally();
+ if(S.ans.every(a=>a!==null)) $("fim").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"center"});
+});
+
+$("refazer").addEventListener("click",()=>{ S=fresh(); render(); window.scrollTo({top:0}); });
+
+window.claude?.hot?.snapshot(()=>S);
+const start = d => { S = (d && Array.isArray(d.ans) && d.ans.length===Q.length && Array.isArray(d.ord) && d.ord.length===Q.length) ? d : fresh(); render(); };
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+}
+</script>
+</body>
+</html>
