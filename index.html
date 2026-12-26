@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Simulado piloto de drone</title>
-<meta name="claude:search" content="Simulado interativo de 20 questões de múltipla escolha para estudar para a prova teórica de piloto remoto de drone da ANAC, com base no RBAC nº 100. A pessoa toca uma alternativa, vê na hora se acertou e lê uma explicação curta; no fim aparece o placar e um botão para refazer. Visual de céu azul com um drone desenhado no topo e destaques em laranja. Também pode ser chamado de quiz, teste de treino ou questionário de drones.">
+<meta name="claude:search" content="Simulado interativo para estudar para a prova teórica de piloto remoto de drone da ANAC, com base no RBAC nº 100. Cada tentativa sorteia 20 questões de múltipla escolha de um banco de 100, em 5 temas. A pessoa toca uma alternativa, vê na hora se acertou e lê uma explicação curta; no fim aparece o placar e um botão envia o resultado pelo WhatsApp da Defesa Civil.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -31,8 +31,8 @@ header{background:linear-gradient(180deg,var(--sky1),var(--sky2));padding-top:20
 header .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:12px;align-items:end}
 h1{font-weight:800;font-size:clamp(30px,6vw,46px);line-height:1.05;margin:8px 0 10px;color:light-dark(#0a2233,#f2f8fc)}
 header p{margin:0 0 22px;color:light-dark(#173a50,#cfe3f0);font-size:16px}
-header svg{width:100%;height:auto;display:block}
-@media(max-width:560px){header .wrap{grid-template-columns:1fr}header svg{max-height:170px;margin-top:-6px}header p{margin-bottom:6px}}
+header img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;display:block;border-radius:14px;margin-bottom:20px;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+@media(max-width:560px){header .wrap{grid-template-columns:1fr}header img{aspect-ratio:16/9;margin:4px 0 16px}header p{margin-bottom:6px}}
 .bar{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line);padding-top:10px;padding-bottom:10px}
 .bar .wrap{display:flex;gap:14px;align-items:center;flex-wrap:wrap;font-size:15px}
 .track{flex:1 1 160px;height:10px;border-radius:6px;background:var(--line);overflow:hidden}
@@ -80,34 +80,9 @@ footer p{margin:0 0 8px}
  <div class="wrap">
   <div>
    <h1>Simulado da prova de piloto de drone</h1>
-   <p>20 questões de treino sobre o RBAC nº 100 da ANAC. Toque na alternativa, veja se acertou e leia a explicação.</p>
+   <p>Cada tentativa sorteia 20 questões de um banco de 100 sobre o RBAC nº 100 da ANAC, 4 de cada tema. Toque na alternativa, veja se acertou e leia a explicação.</p>
   </div>
-  <svg viewBox="0 0 320 200" role="img" aria-label="Desenho de um drone quadricóptero voando entre nuvens">
-   <ellipse cx="60" cy="70" rx="46" ry="16" fill="#fff" opacity=".55"/>
-   <ellipse cx="90" cy="60" rx="30" ry="14" fill="#fff" opacity=".55"/>
-   <ellipse cx="268" cy="40" rx="40" ry="12" fill="#fff" opacity=".45"/>
-   <ellipse cx="170" cy="192" rx="70" ry="8" fill="#0a2233" opacity=".18"/>
-   <g>
-    <rect x="70" y="92" width="180" height="8" rx="4" fill="#2c3e4c"/>
-    <rect x="70" y="92" width="180" height="3" rx="1.5" fill="#56707f"/>
-    <rect x="76" y="78" width="8" height="18" rx="2" fill="#2c3e4c"/>
-    <rect x="236" y="78" width="8" height="18" rx="2" fill="#2c3e4c"/>
-    <ellipse cx="80" cy="76" rx="44" ry="5" fill="#c9d6de" opacity=".85"/>
-    <ellipse cx="240" cy="76" rx="44" ry="5" fill="#c9d6de" opacity=".85"/>
-    <circle cx="80" cy="76" r="5" fill="#f26a1b"/>
-    <circle cx="240" cy="76" r="5" fill="#f26a1b"/>
-    <path d="M122 88 Q160 70 198 88 L204 120 Q160 134 116 120 Z" fill="#e9eef2"/>
-    <path d="M116 120 Q160 134 204 120 L202 112 Q160 124 118 112 Z" fill="#b9c7d0"/>
-    <path d="M130 90 Q160 78 190 90" stroke="#fff" stroke-width="3" fill="none"/>
-    <rect x="150" y="104" width="20" height="6" rx="3" fill="#f26a1b"/>
-    <rect x="152" y="128" width="16" height="10" rx="3" fill="#2c3e4c"/>
-    <circle cx="160" cy="146" r="11" fill="#1d2a33"/>
-    <circle cx="160" cy="146" r="5" fill="#3d6d8c"/>
-    <circle cx="157" cy="143" r="1.6" fill="#cfe6f3"/>
-    <path d="M128 124 L118 160 M192 124 L202 160" stroke="#2c3e4c" stroke-width="5" stroke-linecap="round"/>
-    <path d="M108 160 H128 M192 160 H212" stroke="#2c3e4c" stroke-width="5" stroke-linecap="round"/>
-   </g>
-  </svg>
+  <img src="drone-equipe.jpg" width="1080" height="720" alt="Drone DJI Avata 2 da equipe, com os óculos e o controle, sobre um deque de madeira à beira d'água">
  </div>
 </header>
 
@@ -121,7 +96,7 @@ footer p{margin:0 0 8px}
 
 <main class="band">
  <div class="wrap">
-  <p class="how">Questões escritas para treino, sobre os mesmos assuntos da prova. As alternativas mudam de ordem a cada tentativa, para ninguém decorar a letra. Meta sugerida: 14 de 20 (70%).</p>
+  <p class="how">Questões escritas para treino, sobre os mesmos assuntos da prova. A cada tentativa saem outras questões e as alternativas mudam de ordem. Meta sugerida: 14 de 20 (70%).</p>
   <div id="lista"></div>
   <section id="fim" hidden>
    <p>Seu resultado</p>
@@ -148,163 +123,1383 @@ footer p{margin:0 0 8px}
 <script>
 {
 const Q = [
- {t:"Papel da ANAC",
-  q:"Qual órgão faz as regras do uso civil de drones no Brasil, como o cadastro da aeronave, o exame teórico do piloto e as autorizações de operação?",
-  o:["ANAC (Agência Nacional de Aviação Civil)","DECEA (Departamento de Controle do Espaço Aéreo)","Anatel (Agência Nacional de Telecomunicações)","Polícia Federal","Prefeitura do município onde será o voo"],
-  e:"A ANAC regulamenta e fiscaliza o uso civil de drones, hoje pelo RBAC nº 100: cadastro da aeronave, exame do piloto e autorizações. O DECEA cuida do espaço aéreo e a Anatel, dos equipamentos de rádio."},
- {t:"Papel do DECEA",
-  q:"A equipe vai voar e precisa pedir acesso ao espaço aéreo. Onde se faz esse pedido?",
-  o:["No SARPAS, sistema do DECEA","No SISANT, sistema da ANAC","Na Anatel, ao homologar o rádio","No aeroporto mais próximo, por telefone","Não existe pedido de acesso ao espaço aéreo para drones"],
-  e:"O SARPAS é o sistema do DECEA (Comando da Aeronáutica) para pedir acesso ao espaço aéreo. Para pedir voos nele, a aeronave precisa estar cadastrada na ANAC, com o certificado de cadastro."},
- {t:"Cadastro da aeronave",
-  q:"Sobre o cadastro do drone na ANAC, qual afirmação está correta?",
-  o:["O cadastro vale 24 meses, fica ligado a um CPF ou CNPJ e o número precisa estar legível no drone","O cadastro vale para sempre depois de feito","Só drones com mais de 25 kg precisam de cadastro","O número de cadastro fica só no celular do piloto","O cadastro é feito no SARPAS e dispensa a ANAC"],
-  e:"Pelo RBAC 100, a aeronave é cadastrada na ANAC e vinculada a uma pessoa com CPF ou CNPJ. O cadastro vale 24 meses, e o número deve ficar legível, fixado na fuselagem ou em compartimento de fácil acesso."},
- {t:"Piloto em comando",
-  q:"Durante uma vistoria, o coordenador pede para estender o voo. O piloto vê a bateria baixa e o vento aumentando. Quem tem a palavra final sobre continuar ou encerrar o voo?",
-  o:["O piloto remoto em comando","O coordenador da equipe","O dono do drone, mesmo que não esteja no local","Quem solicitou a vistoria","O fabricante, pelo aplicativo"],
-  e:"O piloto remoto em comando é diretamente responsável pela condução segura e tem a autoridade final sobre a operação, inclusive sobre início, continuidade e término do voo."},
- {t:"Voo automático",
-  q:"O drone vai fazer um mapeamento por pontos programados no aplicativo. O que o regulamento exige nesse tipo de voo?",
-  o:["O piloto fica na estação de pilotagem e precisa poder intervir em qualquer fase do voo","Com o voo programado, o piloto pode se afastar do controle","O voo programado dispensa piloto com exame","Basta conferir o resultado no fim da missão","O drone só pode voar programado à noite"],
-  e:"Mesmo com rota programada, o piloto deve estar na estação durante todas as fases do voo, e precisa ser possível ele intervir a qualquer momento. Programar a rota não tira a responsabilidade do piloto."},
- {t:"Um drone por vez",
-  q:"Em regra, quantos drones um mesmo piloto remoto pode operar ao mesmo tempo?",
-  o:["Um, salvo autorização da ANAC","Dois, se forem do mesmo modelo","Até três na categoria aberta","Quantos o controle conseguir conectar","Nenhum limite, desde que em VLOS"],
-  e:"Pela regra geral do RBAC 100, um piloto opera uma aeronave por vez. Operar mais de uma ao mesmo tempo só com autorização."},
- {t:"Antes de decolar",
-  q:"Antes de decolar, o que o piloto precisa garantir sobre a bateria?",
-  o:["Que há carga suficiente para fazer o voo e pousar em segurança no local previsto, contando com o vento e as condições conhecidas","Que a bateria está acima de 50%, sempre","Que há uma bateria reserva no carro","Que o aplicativo não mostra alerta, sem precisar pensar no vento","Nada, o drone volta sozinho quando a bateria acaba"],
-  e:"O piloto só pode iniciar a operação se houver autonomia suficiente, considerando vento e demais condições conhecidas, para voar e pousar com segurança no local previsto. O retorno automático ajuda, mas não substitui esse planejamento."},
- {t:"Limites do equipamento",
-  q:"O drone da equipe não tem proteção contra água e começa uma garoa durante a vistoria. Qual é a conduta mais segura?",
-  o:["Pousar assim que possível, respeitando os limites do manual do fabricante","Continuar, porque garoa fraca não faz diferença","Subir mais para sair da chuva","Voar mais rápido para terminar logo","Continuar e secar o drone depois do pouso"],
-  e:"O piloto só pode voar com a aeronave em condições seguras e deve interromper o voo assim que possível se algo comprometer a segurança. Chuva, vento acima do limite, raios e frio (que reduz a carga das baterias) pedem atenção ao manual."},
- {t:"VLOS",
-  q:"O piloto acompanha o drone só pela tela do controle, e o drone já está fora da vista dele, atrás de um prédio. Isso é voo VLOS?",
-  o:["Não. VLOS exige contato visual direto com o drone, e olhar a tela não conta","Sim, porque a câmera mostra o caminho","Sim, desde que o sinal esteja forte","Sim, se o drone estiver abaixo de 120 m","Depende só da distância em linha reta"],
-  e:"VLOS é o voo em que o piloto mantém contato visual direto com o drone, sem observadores. Acompanhar pela tela não é contato visual direto. Sem observador, esse voo passa a ser BVLOS."},
- {t:"EVLOS e observador",
-  q:"Num voo EVLOS, um colega ajuda como observador do drone. Ele pode usar binóculos para acompanhar o voo?",
-  o:["Não. O observador mantém contato visual direto, sem equipamentos, exceto lentes corretivas","Sim, binóculos são o equipamento padrão do observador","Sim, se o binóculo tiver zoom de até 10 vezes","Sim, ou pode acompanhar pela tela do celular","O observador não precisa ver o drone, só avisar o piloto"],
-  e:"No EVLOS, o piloto não vê o drone diretamente e conta com observadores. Pelo RBAC 100, o observador mantém contato visual direto com a aeronave, sem equipamentos, a não ser óculos ou lentes corretivas."},
- {t:"Tráfego aéreo",
-  q:"Num voo VLOS, um helicóptero se aproxima da área. De quem é a responsabilidade de evitar a colisão do drone?",
-  o:["Do piloto remoto, que deve manter separação e desviar","Do piloto do helicóptero, sempre","Do controle de tráfego aéreo","Do sistema anticolisão do drone, se houver","De ninguém, o espaço é compartilhado"],
-  e:"Na definição do RBAC 100, no voo VLOS o piloto remoto assume a separação de outras aeronaves e a evitação de colisões. Diante de tráfego aéreo, o drone é quem cede: desça, afaste ou pouse."},
- {t:"BVLOS",
-  q:"A equipe quer voar além da linha de visada (BVLOS) para acompanhar uma cheia ao longo de um canal. Em qual categoria esse voo se encaixa?",
-  o:["Específica, com cenário padrão da ANAC ou autorização operacional","Aberta, se o drone tiver menos de 25 kg","Aberta, se a missão for de emergência","Não precisa de categoria, por ser órgão público","Certificada, obrigatoriamente"],
-  e:"A categoria aberta só admite voo VLOS ou EVLOS. Um voo BVLOS não atende esse requisito e vai para a categoria específica, que exige seguir um cenário padrão publicado pela ANAC ou ter autorização operacional."},
- {t:"Categoria aberta",
-  q:"Qual destas operações se encaixa na categoria aberta?",
-  o:["Drone de 6 kg, em VLOS, a 80 m de altura, longe de pessoas não envolvidas","Drone de 30 kg, em VLOS, a 50 m de altura","Drone de 2 kg, a 150 m de altura, em VLOS","Drone de 1 kg, fora da vista, a 60 m de altura","Drone de 5 kg, em VLOS, sobre uma multidão"],
-  e:"A categoria aberta vale para drones de até 25 kg, em VLOS ou EVLOS, até 120 m acima do solo e em áreas distantes de pessoas não envolvidas e não anuentes. As outras alternativas falham em peso, altura, visada ou distância de pessoas."},
- {t:"Distância de terceiros",
-  q:"Na categoria aberta, qual é a distância horizontal mínima de pessoas não envolvidas na operação?",
-  o:["30 metros, salvo se houver barreira física suficiente","5 metros","10 metros","100 metros, sempre","Não existe distância mínima"],
-  e:"O RBAC 100 define área distante de terceiros com distância horizontal mínima de 30 m. Ela pode ser dispensada se houver uma barreira mecânica suficientemente forte entre o drone e as pessoas."},
- {t:"Pessoa anuente",
-  q:"Um morador diz que não se importa se o drone passar perto dele. O que transforma essa pessoa em pessoa anuente?",
-  o:["Ela concordar expressamente com o voo perto dela, por sua conta e risco","Ela estar dentro da própria casa","Ela não reclamar na hora","Ela ser maior de 18 anos","Ela morar na área atingida"],
-  e:"Pessoa anuente é quem não participa da operação, mas concorda expressamente, por sua conta e risco, com o drone voando perto dela. A ANAC alerta que isso não garante um nível aceitável de risco."},
- {t:"Avaliação de risco",
-  q:"Na categoria aberta, como fica a avaliação de risco da operação?",
-  o:["É exigida para cada cenário e precisa ter sido atualizada nos últimos 12 meses","Só é exigida na categoria certificada","Basta fazer uma vez na vida do drone","É feita pelo DECEA no SARPAS","Nunca é exigida para órgão público"],
-  e:"O RBAC 100 pede avaliação de risco para cada cenário da categoria aberta, atualizada nos 12 meses anteriores à operação. Ela fica facultativa quando o voo é a mais de 150 m de pessoas não envolvidas e não anuentes, ou com barreira adequada."},
- {t:"Categoria específica e SORA",
-  q:"O que é a SORA, muito citada quando a operação vai para a categoria específica?",
-  o:["Uma metodologia de avaliação do risco da operação, que olha o risco no solo e no ar e indica medidas para reduzi-lo","Um modelo de drone homologado pela ANAC","O sistema do DECEA para pedir voo","Uma licença de piloto da categoria aberta","Um seguro obrigatório para drones"],
-  e:"A SORA (avaliação de risco de operações específicas) é uma metodologia internacional para analisar o risco de um voo, no solo e no ar, e definir mitigações. Na categoria específica, a autorização da ANAC se baseia nesse tipo de análise de risco, quando não há cenário padrão."},
- {t:"Categoria certificada",
-  q:"Em que situação o RBAC 100 coloca a operação na categoria certificada?",
-  o:["No transporte de artigos perigosos de alto risco a terceiros, ou quando o risco não pode ser reduzido sem certificação","Sempre que o voo for à noite","Quando o drone pesar mais de 2 kg","Quando o piloto tiver menos de 18 anos","Em qualquer voo de órgão público"],
-  e:"A categoria certificada é a de maior risco: transporte de artigos perigosos que possam causar alto risco a terceiros, ou quando a ANAC conclui que o risco não pode ser mitigado sem certificação. Nela o projeto do drone passa por certificação de tipo."},
- {t:"Carga proibida",
-  q:"Na categoria aberta, o que NÃO pode ser transportado no drone?",
-  o:["Um animal, mesmo pequeno","A bateria de lítio que alimenta o próprio drone","A câmera presa ao drone","Os equipamentos exigidos a bordo","Nenhum item, tudo é proibido"],
-  e:"Na categoria aberta é proibido transportar pessoas, animais e artigos perigosos. As baterias de lítio dos equipamentos usados no voo e os itens exigidos a bordo estão entre as exceções."},
- {t:"Exame do piloto",
-  q:"O que o RBAC 100 exige de todo piloto remoto?",
-  o:["Aprovação no exame de conhecimento teórico da ANAC","Curso presencial em escola credenciada","Licença de piloto de avião","Exame médico anual","Nada, basta ter mais de 18 anos"],
-  e:"Todo piloto remoto precisa ser aprovado no exame teórico da ANAC. O regulamento não exige curso específico. Menores de 18 anos podem pilotar acompanhados o tempo todo por piloto maior de idade responsável."}
+{
+"g": 0,
+"t": "Papel da ANAC",
+"q": "Qual órgão faz as regras do uso civil de drones no Brasil, como o cadastro da aeronave, o exame teórico do piloto e as autorizações de operação?",
+"o": [
+"ANAC (Agência Nacional de Aviação Civil)",
+"DECEA (Departamento de Controle do Espaço Aéreo)",
+"Anatel (Agência Nacional de Telecomunicações)",
+"Polícia Federal",
+"Prefeitura do município onde será o voo"
+],
+"e": "A ANAC regulamenta e fiscaliza o uso civil de drones, hoje pelo RBAC nº 100: cadastro da aeronave, exame do piloto e autorizações. O DECEA cuida do espaço aéreo e a Anatel, dos equipamentos de rádio."
+},
+{
+"g": 0,
+"t": "Papel do DECEA",
+"q": "A equipe vai voar e precisa pedir acesso ao espaço aéreo. Onde se faz esse pedido?",
+"o": [
+"No SARPAS, sistema do DECEA",
+"No SISANT, sistema da ANAC",
+"Na Anatel, ao homologar o rádio",
+"No aeroporto mais próximo, por telefone",
+"Não existe pedido de acesso ao espaço aéreo para drones"
+],
+"e": "O SARPAS é o sistema do DECEA (Comando da Aeronáutica) para pedir acesso ao espaço aéreo. Para pedir voos nele, a aeronave precisa estar cadastrada na ANAC, com o certificado de cadastro."
+},
+{
+"g": 0,
+"t": "Cadastro da aeronave",
+"q": "Sobre o cadastro do drone na ANAC, qual afirmação está correta?",
+"o": [
+"O cadastro vale 24 meses, fica ligado a um CPF ou CNPJ e o número precisa estar legível no drone",
+"O cadastro vale para sempre depois de feito",
+"Só drones com mais de 25 kg precisam de cadastro",
+"O número de cadastro fica só no celular do piloto",
+"O cadastro é feito no SARPAS e dispensa a ANAC"
+],
+"e": "Pelo RBAC 100, a aeronave é cadastrada na ANAC e vinculada a uma pessoa com CPF ou CNPJ. O cadastro vale 24 meses, e o número deve ficar legível, fixado na fuselagem ou em compartimento de fácil acesso."
+},
+{
+"g": 1,
+"t": "Piloto em comando",
+"q": "Durante uma vistoria, o coordenador pede para estender o voo. O piloto vê a bateria baixa e o vento aumentando. Quem tem a palavra final sobre continuar ou encerrar o voo?",
+"o": [
+"O piloto remoto em comando",
+"O coordenador da equipe",
+"O dono do drone, mesmo que não esteja no local",
+"Quem solicitou a vistoria",
+"O fabricante, pelo aplicativo"
+],
+"e": "O piloto remoto em comando é diretamente responsável pela condução segura e tem a autoridade final sobre a operação, inclusive sobre início, continuidade e término do voo."
+},
+{
+"g": 1,
+"t": "Voo automático",
+"q": "O drone vai fazer um mapeamento por pontos programados no aplicativo. O que o regulamento exige nesse tipo de voo?",
+"o": [
+"O piloto fica na estação de pilotagem e precisa poder intervir em qualquer fase do voo",
+"Com o voo programado, o piloto pode se afastar do controle",
+"O voo programado dispensa piloto com exame",
+"Basta conferir o resultado no fim da missão",
+"O drone só pode voar programado à noite"
+],
+"e": "Mesmo com rota programada, o piloto deve estar na estação durante todas as fases do voo, e precisa ser possível ele intervir a qualquer momento. Programar a rota não tira a responsabilidade do piloto."
+},
+{
+"g": 1,
+"t": "Um drone por vez",
+"q": "Em regra, quantos drones um mesmo piloto remoto pode operar ao mesmo tempo?",
+"o": [
+"Um, salvo autorização da ANAC",
+"Dois, se forem do mesmo modelo",
+"Até três na categoria aberta",
+"Quantos o controle conseguir conectar",
+"Nenhum limite, desde que em VLOS"
+],
+"e": "Pela regra geral do RBAC 100, um piloto opera uma aeronave por vez. Operar mais de uma ao mesmo tempo só com autorização."
+},
+{
+"g": 1,
+"t": "Antes de decolar",
+"q": "Antes de decolar, o que o piloto precisa garantir sobre a bateria?",
+"o": [
+"Que há carga suficiente para fazer o voo e pousar em segurança no local previsto, contando com o vento e as condições conhecidas",
+"Que a bateria está acima de 50%, sempre",
+"Que há uma bateria reserva no carro",
+"Que o aplicativo não mostra alerta, sem precisar pensar no vento",
+"Nada, o drone volta sozinho quando a bateria acaba"
+],
+"e": "O piloto só pode iniciar a operação se houver autonomia suficiente, considerando vento e demais condições conhecidas, para voar e pousar com segurança no local previsto. O retorno automático ajuda, mas não substitui esse planejamento."
+},
+{
+"g": 1,
+"t": "Limites do equipamento",
+"q": "O drone da equipe não tem proteção contra água e começa uma garoa durante a vistoria. Qual é a conduta mais segura?",
+"o": [
+"Pousar assim que possível, respeitando os limites do manual do fabricante",
+"Continuar, porque garoa fraca não faz diferença",
+"Subir mais para sair da chuva",
+"Voar mais rápido para terminar logo",
+"Continuar e secar o drone depois do pouso"
+],
+"e": "O piloto só pode voar com a aeronave em condições seguras e deve interromper o voo assim que possível se algo comprometer a segurança. Chuva, vento acima do limite, raios e frio (que reduz a carga das baterias) pedem atenção ao manual."
+},
+{
+"g": 2,
+"t": "VLOS",
+"q": "O piloto acompanha o drone só pela tela do controle, e o drone já está fora da vista dele, atrás de um prédio. Isso é voo VLOS?",
+"o": [
+"Não. VLOS exige contato visual direto com o drone, e olhar a tela não conta",
+"Sim, porque a câmera mostra o caminho",
+"Sim, desde que o sinal esteja forte",
+"Sim, se o drone estiver abaixo de 120 m",
+"Depende só da distância em linha reta"
+],
+"e": "VLOS é o voo em que o piloto mantém contato visual direto com o drone, sem observadores. Acompanhar pela tela não é contato visual direto. Sem observador, esse voo passa a ser BVLOS."
+},
+{
+"g": 2,
+"t": "EVLOS e observador",
+"q": "Num voo EVLOS, um colega ajuda como observador do drone. Ele pode usar binóculos para acompanhar o voo?",
+"o": [
+"Não. O observador mantém contato visual direto, sem equipamentos, exceto lentes corretivas",
+"Sim, binóculos são o equipamento padrão do observador",
+"Sim, se o binóculo tiver zoom de até 10 vezes",
+"Sim, ou pode acompanhar pela tela do celular",
+"O observador não precisa ver o drone, só avisar o piloto"
+],
+"e": "No EVLOS, o piloto não vê o drone diretamente e conta com observadores. Pelo RBAC 100, o observador mantém contato visual direto com a aeronave, sem equipamentos, a não ser óculos ou lentes corretivas."
+},
+{
+"g": 2,
+"t": "Tráfego aéreo",
+"q": "Num voo VLOS, um helicóptero se aproxima da área. De quem é a responsabilidade de evitar a colisão do drone?",
+"o": [
+"Do piloto remoto, que deve manter separação e desviar",
+"Do piloto do helicóptero, sempre",
+"Do controle de tráfego aéreo",
+"Do sistema anticolisão do drone, se houver",
+"De ninguém, o espaço é compartilhado"
+],
+"e": "Na definição do RBAC 100, no voo VLOS o piloto remoto assume a separação de outras aeronaves e a evitação de colisões. Diante de tráfego aéreo, o drone é quem cede: desça, afaste ou pouse."
+},
+{
+"g": 2,
+"t": "BVLOS",
+"q": "A equipe quer voar além da linha de visada (BVLOS) para acompanhar uma cheia ao longo de um canal. Em qual categoria esse voo se encaixa?",
+"o": [
+"Específica, com cenário padrão da ANAC ou autorização operacional",
+"Aberta, se o drone tiver menos de 25 kg",
+"Aberta, se a missão for de emergência",
+"Não precisa de categoria, por ser órgão público",
+"Certificada, obrigatoriamente"
+],
+"e": "A categoria aberta só admite voo VLOS ou EVLOS. Um voo BVLOS não atende esse requisito e vai para a categoria específica, que exige seguir um cenário padrão publicado pela ANAC ou ter autorização operacional."
+},
+{
+"g": 3,
+"t": "Categoria aberta",
+"q": "Qual destas operações se encaixa na categoria aberta?",
+"o": [
+"Drone de 6 kg, em VLOS, a 80 m de altura, longe de pessoas não envolvidas",
+"Drone de 30 kg, em VLOS, a 50 m de altura",
+"Drone de 2 kg, a 150 m de altura, em VLOS",
+"Drone de 1 kg, fora da vista, a 60 m de altura",
+"Drone de 5 kg, em VLOS, sobre uma multidão"
+],
+"e": "A categoria aberta vale para drones de até 25 kg, em VLOS ou EVLOS, até 120 m acima do solo e em áreas distantes de pessoas não envolvidas e não anuentes. As outras alternativas falham em peso, altura, visada ou distância de pessoas."
+},
+{
+"g": 3,
+"t": "Distância de terceiros",
+"q": "Na categoria aberta, qual é a distância horizontal mínima de pessoas não envolvidas na operação?",
+"o": [
+"30 metros, salvo se houver barreira física suficiente",
+"5 metros",
+"10 metros",
+"100 metros, sempre",
+"Não existe distância mínima"
+],
+"e": "O RBAC 100 define área distante de terceiros com distância horizontal mínima de 30 m. Ela pode ser dispensada se houver uma barreira mecânica suficientemente forte entre o drone e as pessoas."
+},
+{
+"g": 3,
+"t": "Pessoa anuente",
+"q": "Um morador diz que não se importa se o drone passar perto dele. O que transforma essa pessoa em pessoa anuente?",
+"o": [
+"Ela concordar expressamente com o voo perto dela, por sua conta e risco",
+"Ela estar dentro da própria casa",
+"Ela não reclamar na hora",
+"Ela ser maior de 18 anos",
+"Ela morar na área atingida"
+],
+"e": "Pessoa anuente é quem não participa da operação, mas concorda expressamente, por sua conta e risco, com o drone voando perto dela. A ANAC alerta que isso não garante um nível aceitável de risco."
+},
+{
+"g": 3,
+"t": "Avaliação de risco",
+"q": "Na categoria aberta, como fica a avaliação de risco da operação?",
+"o": [
+"É exigida para cada cenário e precisa ter sido atualizada nos últimos 12 meses",
+"Só é exigida na categoria certificada",
+"Basta fazer uma vez na vida do drone",
+"É feita pelo DECEA no SARPAS",
+"Nunca é exigida para órgão público"
+],
+"e": "O RBAC 100 pede avaliação de risco para cada cenário da categoria aberta, atualizada nos 12 meses anteriores à operação. Ela fica facultativa quando o voo é a mais de 150 m de pessoas não envolvidas e não anuentes, ou com barreira adequada."
+},
+{
+"g": 4,
+"t": "Categoria específica e SORA",
+"q": "O que é a SORA, muito citada quando a operação vai para a categoria específica?",
+"o": [
+"Uma metodologia de avaliação do risco da operação, que olha o risco no solo e no ar e indica medidas para reduzi-lo",
+"Um modelo de drone homologado pela ANAC",
+"O sistema do DECEA para pedir voo",
+"Uma licença de piloto da categoria aberta",
+"Um seguro obrigatório para drones"
+],
+"e": "A SORA (avaliação de risco de operações específicas) é uma metodologia internacional para analisar o risco de um voo, no solo e no ar, e definir mitigações. Na categoria específica, a autorização da ANAC se baseia nesse tipo de análise de risco, quando não há cenário padrão."
+},
+{
+"g": 4,
+"t": "Categoria certificada",
+"q": "Em que situação o RBAC 100 coloca a operação na categoria certificada?",
+"o": [
+"No transporte de artigos perigosos de alto risco a terceiros, ou quando o risco não pode ser reduzido sem certificação",
+"Sempre que o voo for à noite",
+"Quando o drone pesar mais de 2 kg",
+"Quando o piloto tiver menos de 18 anos",
+"Em qualquer voo de órgão público"
+],
+"e": "A categoria certificada é a de maior risco: transporte de artigos perigosos que possam causar alto risco a terceiros, ou quando a ANAC conclui que o risco não pode ser mitigado sem certificação. Nela o projeto do drone passa por certificação de tipo."
+},
+{
+"g": 1,
+"t": "Carga proibida",
+"q": "Na categoria aberta, o que NÃO pode ser transportado no drone?",
+"o": [
+"Um animal, mesmo pequeno",
+"A bateria de lítio que alimenta o próprio drone",
+"A câmera presa ao drone",
+"Os equipamentos exigidos a bordo",
+"Nenhum item, tudo é proibido"
+],
+"e": "Na categoria aberta é proibido transportar pessoas, animais e artigos perigosos. As baterias de lítio dos equipamentos usados no voo e os itens exigidos a bordo estão entre as exceções."
+},
+{
+"g": 1,
+"t": "Exame do piloto",
+"q": "O que o RBAC 100 exige de todo piloto remoto?",
+"o": [
+"Aprovação no exame de conhecimento teórico da ANAC",
+"Curso presencial em escola credenciada",
+"Licença de piloto de avião",
+"Exame médico anual",
+"Nada, basta ter mais de 18 anos"
+],
+"e": "Todo piloto remoto precisa ser aprovado no exame teórico da ANAC. O regulamento não exige curso específico. Menores de 18 anos podem pilotar acompanhados o tempo todo por piloto maior de idade responsável."
+},
+{
+"g": 0,
+"t": "Sistema de cadastro",
+"q": "Em qual sistema da ANAC se faz o cadastro do drone?",
+"o": [
+"SISANT",
+"SARPAS",
+"SISCEAB",
+"Anatel Mosaico",
+"Portal da Receita Federal"
+],
+"e": "O cadastro da aeronave é feito no SISANT, da ANAC. O SARPAS é o sistema do DECEA para pedir acesso ao espaço aéreo, e para usá-lo o drone já precisa ter o certificado de cadastro do SISANT."
+},
+{
+"g": 0,
+"t": "Cadastro vencido",
+"q": "O cadastro do drone venceu e o dono esqueceu de revalidar. O que acontece se ele passar 6 meses sem revalidar?",
+"o": [
+"O cadastro é inativado e não pode mais ser revalidado",
+"Nada, o cadastro continua valendo",
+"Paga uma multa e o cadastro volta sozinho",
+"O cadastro passa automaticamente para outro dono",
+"O drone fica liberado só para voos de lazer"
+],
+"e": "Pelo RBAC 100, o cadastro vale 24 meses. Se não for revalidado em até 6 meses depois do vencimento, ele é inativado e não pode mais ser revalidado."
+},
+{
+"g": 0,
+"t": "Quem é o operador",
+"q": "No cadastro, a quem o drone fica vinculado?",
+"o": [
+"A uma pessoa física ou jurídica, com CPF ou CNPJ no Brasil, que é o operador",
+"Ao fabricante do drone",
+"À loja que vendeu o drone",
+"Ao piloto que fez o último voo",
+"Ao município onde o drone voa"
+],
+"e": "Toda aeronave é cadastrada na ANAC e vinculada a uma pessoa física ou jurídica com CPF ou CNPJ no Brasil. Essa pessoa é o operador, ou precisa demonstrar quem é o operador."
+},
+{
+"g": 0,
+"t": "Identificação no drone",
+"q": "Onde o número de cadastro deve ficar no drone?",
+"o": [
+"Legível de perto, na fuselagem externa ou em compartimento que abre sem ferramentas",
+"Somente no aplicativo do controle",
+"Gravado dentro da bateria",
+"Em um papel guardado na mochila",
+"Em qualquer lugar, mesmo que seja preciso desmontar o drone"
+],
+"e": "O RBAC 100 pede a identificação legível para inspeção visual próxima, na fuselagem externa ou num compartimento acessível sem uso de ferramentas."
+},
+{
+"g": 0,
+"t": "Seguro",
+"q": "Uma empresa vai filmar uma obra com drone. Sobre seguro, o que o RBAC 100 exige?",
+"o": [
+"Seguro com cobertura de danos a terceiros",
+"Seguro apenas do próprio drone, contra roubo",
+"Nenhum seguro",
+"Seguro de vida do piloto",
+"Seguro só se o voo for acima de 120 m"
+],
+"e": "Pelo RBAC 100, as operações devem ter seguro com cobertura de danos a terceiros. Há poucas exceções, como aeronaves de entidades estatais."
+},
+{
+"g": 0,
+"t": "Exceções do seguro",
+"q": "Qual destas situações está entre as exceções à obrigação de seguro do RBAC 100?",
+"o": [
+"Aeronave de entidade estatal",
+"Drone com menos de 2 kg",
+"Voo de até 10 minutos",
+"Piloto com mais de 5 anos de experiência",
+"Voo feito em fim de semana"
+],
+"e": "O seguro com cobertura de danos a terceiros é exigido, com exceções: aeronaves de entidades estatais e a aplicação agrícola em VLOS ou EVLOS, até 120 m, sobre áreas desabitadas."
+},
+{
+"g": 0,
+"t": "Documentos na operação",
+"q": "Qual conjunto de documentos deve estar disponível numa operação com drone?",
+"o": [
+"Comprovação do cadastro, manual de voo e apólice de seguro, quando aplicável",
+"Nota fiscal do drone e título de eleitor",
+"Carteira de motorista e documento do carro",
+"Somente a caixa original do drone",
+"Nenhum, basta o aplicativo instalado"
+],
+"e": "O RBAC 100 lista documentos como a comprovação do cadastro, o manual de voo, o documento da avaliação de risco e a apólice de seguro (quando aplicáveis) e a declaração de que o piloto foi aprovado no exame."
+},
+{
+"g": 0,
+"t": "Avaliação de risco na fiscalização",
+"q": "Na fiscalização de um voo da categoria aberta, que documento sobre risco deve estar disponível, quando exigido?",
+"o": [
+"O documento da avaliação de risco operacional",
+"Um laudo do Corpo de Bombeiros",
+"A previsão do tempo impressa",
+"Um alvará da prefeitura",
+"O comprovante de compra das baterias"
+],
+"e": "Entre os documentos que o RBAC 100 manda ter disponíveis está o documento da avaliação de risco, quando ela for exigida."
+},
+{
+"g": 0,
+"t": "Acesso ao SARPAS",
+"q": "Para usar o serviço do SARPAS no gov.br, o que é exigido para entrar?",
+"o": [
+"Conta gov.br, nível bronze, prata ou ouro",
+"Conta gov.br apenas nível ouro",
+"Senha fornecida pela ANAC",
+"Certificado digital pago",
+"Cadastro em aeroclube"
+],
+"e": "A página do serviço no gov.br informa que o acesso exige conta gov.br, nível bronze, prata ou ouro."
+},
+{
+"g": 0,
+"t": "Custo do SARPAS",
+"q": "Quanto custa pedir autorização de voo pelo SARPAS?",
+"o": [
+"É gratuito",
+"Uma taxa por voo",
+"Uma anuidade",
+"Depende do peso do drone",
+"Depende da cidade"
+],
+"e": "A página oficial do serviço informa que ele é gratuito para o cidadão."
+},
+{
+"g": 0,
+"t": "Aeronave no SARPAS",
+"q": "O que é obrigatório para cadastrar a aeronave no SARPAS e pedir voos?",
+"o": [
+"O certificado de cadastro do drone no SISANT, da ANAC",
+"A nota fiscal do drone",
+"Um seguro de vida do piloto",
+"Uma licença de piloto de avião",
+"Uma carta da prefeitura"
+],
+"e": "Segundo a página do serviço, para pedir voos é obrigatório cadastrar a aeronave no SARPAS com o certificado de cadastro do SISANT."
+},
+{
+"g": 0,
+"t": "Validação no SARPAS",
+"q": "Depois de se cadastrar no SARPAS, quanto tempo a validação pode levar, segundo a página do serviço?",
+"o": [
+"Até 10 dias corridos",
+"Até 1 hora",
+"Exatamente 30 dias",
+"Até 6 meses",
+"Não há validação"
+],
+"e": "A página do serviço indica que o e-mail de validação do cadastro pode levar até 10 dias corridos. Por isso vale fazer o cadastro antes de precisar voar."
+},
+{
+"g": 0,
+"t": "Drone de até 250 g",
+"q": "Um drone de 240 g vai voar em VLOS, a 80 m de altura. Como o RBAC 100 trata esse voo?",
+"o": [
+"Fica fora do RBAC 100, por ter até 250 g e voar até 120 m em VLOS ou EVLOS",
+"Precisa de categoria certificada",
+"Só pode voar com autorização especial da ANAC",
+"É proibido em qualquer lugar",
+"Precisa de licença de piloto comercial"
+],
+"e": "O RBAC 100 não se aplica a aeronaves de até 250 g que voem até 120 m acima do solo em VLOS ou EVLOS. Outras regras, como as do espaço aéreo, podem continuar valendo."
+},
+{
+"g": 0,
+"t": "Aeromodelos",
+"q": "Um aeromodelo de uso recreativo voa em VLOS a 100 m de altura. O RBAC 100 se aplica?",
+"o": [
+"Não, aeromodelos recreativos até 120 m em VLOS ou EVLOS ficam fora do RBAC 100",
+"Sim, como categoria certificada",
+"Sim, sempre que o aeromodelo tiver câmera",
+"Só se o aeromodelo for elétrico",
+"Sim, e exige seguro de vida"
+],
+"e": "O RBAC 100 não se aplica a aeromodelos de uso recreativo operados até 120 m acima do solo, em VLOS ou EVLOS."
+},
+{
+"g": 0,
+"t": "Fora do RBAC 100",
+"q": "Qual destes NÃO é regulado pelo RBAC 100?",
+"o": [
+"Balão livre não tripulado",
+"Drone de 3 kg usado para vistoria",
+"Drone de 20 kg usado na agricultura",
+"Drone usado para filmagem comercial",
+"Drone de 10 kg em voo BVLOS"
+],
+"e": "Os balões livres não tripulados estão entre os casos fora do RBAC 100, junto com aeromodelos recreativos e aeronaves de até 250 g nas condições previstas."
+},
+{
+"g": 0,
+"t": "Papel da Anatel",
+"q": "Qual órgão cuida dos equipamentos de rádio do drone e do controle?",
+"o": [
+"Anatel",
+"ANAC",
+"DECEA",
+"Polícia Rodoviária Federal",
+"Ministério da Defesa"
+],
+"e": "A Anatel trata dos equipamentos de radiocomunicação. A ANAC regula o uso civil do drone e o DECEA cuida do espaço aéreo."
+},
+{
+"g": 1,
+"t": "Operador e piloto",
+"q": "Na relação entre o operador do drone e o piloto remoto, o que diz o RBAC 100?",
+"o": [
+"O operador controla a operação e o piloto atua como seu preposto",
+"O piloto é sempre o dono do drone",
+"O operador não tem nenhuma responsabilidade pelo voo",
+"O piloto responde ao fabricante",
+"Operador e piloto são a mesma coisa, por definição"
+],
+"e": "O operador tem o controle da operação, e o piloto remoto atua como seu preposto. Por isso o operador deve escolher pilotos preparados para a operação."
+},
+{
+"g": 1,
+"t": "Capacidade do piloto",
+"q": "Ao escolher quem vai pilotar, o que o operador deve garantir?",
+"o": [
+"Que o piloto tem treinamento e capacidade psicomotora e visual compatíveis com a operação",
+"Que o piloto tem mais de 30 anos",
+"Que o piloto é dono de um drone próprio",
+"Que o piloto tem carteira de motorista",
+"Que o piloto já voou avião tripulado"
+],
+"e": "O RBAC 100 manda o operador usar pilotos com treinamento e capacidade psicomotora e visual compatíveis com a operação. Na específica e na certificada, a comprovação depende do risco."
+},
+{
+"g": 1,
+"t": "Álcool e psicoativos",
+"q": "O piloto tomou bebida alcoólica no almoço e há um voo à tarde. O que fazer?",
+"o": [
+"Ele não deve pilotar sob efeito de álcool ou outras substâncias psicoativas",
+"Pode pilotar, porque drone não é avião",
+"Pode pilotar se o voo for curto",
+"Pode pilotar se outra pessoa segurar o celular",
+"Pode pilotar na categoria aberta sem restrição"
+],
+"e": "O RBAC 100 manda aplicar a seção 91.17 do RBAC 91, que trata de álcool e substâncias psicoativas. Quem está sob efeito delas não deve pilotar. Troque de piloto ou adie o voo."
+},
+{
+"g": 1,
+"t": "Troca de piloto",
+"q": "Num voo longo, dois pilotos querem revezar no comando. Isso é permitido?",
+"o": [
+"Sim, com procedimentos claros, sem dois no comando ao mesmo tempo e sem momento sem comando",
+"Não, o mesmo piloto deve ir do começo ao fim",
+"Sim, e os dois podem comandar juntos",
+"Sim, desde que o drone fique um tempo sem comando",
+"Só se o drone pousar e desligar"
+],
+"e": "O RBAC 100 permite a troca de piloto durante o voo, desde que haja procedimentos claros e não aconteça duplicidade nem ausência de comando."
+},
+{
+"g": 1,
+"t": "Operação negligente",
+"q": "Um piloto liga os motores do drone sobre uma mesa, cercado de curiosos, só para mostrar. O RBAC 100 trata disso?",
+"o": [
+"Sim. É proibido operar de forma descuidada ou negligente que ponha pessoas em risco, mesmo sem voo",
+"Não, a regra só vale com o drone no ar",
+"Não, se ninguém se machucar",
+"Só se a pessoa reclamar",
+"Só na categoria certificada"
+],
+"e": "O RBAC 100 proíbe operar de forma descuidada ou negligente, mesmo sem voar, quando isso coloca em risco a vida ou os bens de terceiros."
+},
+{
+"g": 1,
+"t": "Planejamento",
+"q": "O que o RBAC 100 exige do piloto antes do voo, quanto às informações?",
+"o": [
+"Que ele esteja ciente de todas as informações necessárias ao planejamento do voo",
+"Que ele leia o manual só se o drone for novo",
+"Que ele publique o plano de voo nas redes sociais",
+"Que ele pergunte a um morador como está o tempo",
+"Nada, o aplicativo cuida disso"
+],
+"e": "Antes de iniciar o voo, o piloto deve estar ciente de todas as informações necessárias ao planejamento, como tempo, área, espaço aéreo e estado do drone."
+},
+{
+"g": 1,
+"t": "Piloto menor de idade",
+"q": "Um estagiário de 17 anos, aprovado no exame teórico, pode pilotar o drone?",
+"o": [
+"Pode, acompanhado o tempo todo por um piloto maior de 18 anos responsável",
+"Não pode, em nenhuma hipótese",
+"Pode, sozinho, se tiver autorização dos pais",
+"Pode, só em voo BVLOS",
+"Pode, só se o drone pesar até 250 g"
+],
+"e": "O RBAC 100 permite que menores de 18 anos pilotem, desde que acompanhados em todos os momentos por piloto maior de 18 anos responsável pela operação."
+},
+{
+"g": 1,
+"t": "Voo internacional",
+"q": "Que requisito o RBAC 100 acrescenta ao piloto em operações internacionais?",
+"o": [
+"Proficiência na língua inglesa",
+"Licença de piloto de avião",
+"Mais de 100 horas de voo com drone",
+"Passaporte diplomático",
+"Curso de primeiros socorros"
+],
+"e": "Para operações internacionais, o RBAC 100 exige que o piloto remoto tenha proficiência em inglês."
+},
+{
+"g": 1,
+"t": "Decolar em aeródromo",
+"q": "A equipe precisa decolar o drone dentro de um aeródromo. O que é necessário?",
+"o": [
+"Autorização do administrador do aeródromo",
+"Nada, aeródromo é área livre",
+"Só avisar o piloto do primeiro avião que chegar",
+"Autorização da prefeitura",
+"Ligar para a Anatel"
+],
+"e": "Pelo RBAC 100, pousos e decolagens em aeródromos dependem de autorização do administrador do aeródromo."
+},
+{
+"g": 1,
+"t": "Local de decolagem",
+"q": "Na categoria aberta, de onde o drone pode decolar e pousar?",
+"o": [
+"De locais sem proibição, em área distante de terceiros",
+"Só de aeródromos",
+"Só de terrenos públicos",
+"De qualquer lugar, mesmo no meio de pessoas",
+"Só de cima de prédios"
+],
+"e": "Pousos e decolagens podem acontecer onde não houver proibição. Na categoria aberta, devem ser em área distante de terceiros."
+},
+{
+"g": 1,
+"t": "Pouso de emergência",
+"q": "Sobre as áreas previstas para um pouso de emergência, o que vale?",
+"o": [
+"Seguem as mesmas exigências das áreas de pouso e decolagem",
+"Podem ser em qualquer lugar, sem cuidado",
+"Precisam ser sempre em aeródromo",
+"Devem ser sobre a água",
+"Devem ser escolhidas só depois da emergência"
+],
+"e": "O RBAC 100 diz que as áreas para pouso de emergência seguem as mesmas exigências das áreas de pouso e decolagem. Vale escolhê-las no planejamento."
+},
+{
+"g": 1,
+"t": "Problema em voo",
+"q": "No meio do voo, o drone começa a vibrar e a balançar sem comando. Qual é a conduta correta?",
+"o": [
+"Encerrar o voo assim que possível, pousando em local seguro",
+"Subir para ganhar tempo",
+"Continuar até acabar a missão",
+"Desligar os motores no ar",
+"Ir mais longe para testar o problema"
+],
+"e": "O RBAC 100 manda o piloto encerrar o voo assim que possível quando houver um problema que comprometa a segurança. Pouse num local seguro, longe de pessoas."
+},
+{
+"g": 1,
+"t": "Hélice danificada",
+"q": "Na inspeção antes do voo, o piloto nota uma hélice trincada. O que fazer?",
+"o": [
+"Não voar até trocar a hélice, porque só se opera drone em condição segura",
+"Voar devagar para compensar",
+"Voar só até 30 m de altura",
+"Colar com fita e voar",
+"Voar e trocar a hélice depois"
+],
+"e": "O RBAC 100 só permite operar aeronave em condição segura. Peça danificada se troca antes do voo."
+},
+{
+"g": 1,
+"t": "Exceções de carga perigosa",
+"q": "Qual destes casos está entre as exceções à proibição de levar artigos perigosos no drone?",
+"o": [
+"Lançamento agrícola de defensivos",
+"Transporte de botijão de gás para um morador",
+"Transporte de fogos de artifício para uma festa",
+"Transporte de combustível para um gerador",
+"Nenhuma exceção existe"
+],
+"e": "O RBAC 100 proíbe levar artigos perigosos, com exceções como lançamentos agrícolas, pecuários e florestais, combate a incêndio, as baterias de lítio dos equipamentos usados no voo e cargas de entidades estatais."
+},
+{
+"g": 2,
+"t": "VMC",
+"q": "VLOS e EVLOS acontecem em que tipo de condição meteorológica?",
+"o": [
+"VMC, condições meteorológicas visuais",
+"IMC, voo por instrumentos",
+"Qualquer condição, até com neblina fechada",
+"Só à noite",
+"Só com vento zero"
+],
+"e": "Pelas definições do RBAC 100, as operações VLOS e EVLOS são feitas em condições meteorológicas visuais (VMC), em que dá para ver o drone."
+},
+{
+"g": 2,
+"t": "O que é EVLOS",
+"q": "O que caracteriza uma operação EVLOS?",
+"o": [
+"O piloto não vê o drone diretamente e conta com observadores que o veem",
+"O piloto vê o drone pelo celular",
+"O drone voa sozinho, sem piloto",
+"O voo é feito acima de 120 m",
+"O voo é feito à noite sem luzes"
+],
+"e": "No EVLOS (linha de visada visual estendida), o piloto perde o contato visual direto e usa observadores, que mantêm contato visual com o drone, seguindo as regras do VLOS."
+},
+{
+"g": 2,
+"t": "O que é BVLOS",
+"q": "Como o RBAC 100 define a operação BVLOS?",
+"o": [
+"Toda operação que não atende às condições de VLOS nem de EVLOS",
+"Qualquer voo acima de 50 m",
+"Voo com mais de um observador",
+"Voo dentro de aeródromo",
+"Voo com drone de mais de 25 kg"
+],
+"e": "BVLOS (além da linha de visada visual) é, pela definição do RBAC 100, a operação que não se enquadra em VLOS nem em EVLOS."
+},
+{
+"g": 2,
+"t": "VLOS e observadores",
+"q": "Numa operação VLOS, o piloto usa observadores?",
+"o": [
+"Não. No VLOS o próprio piloto mantém o contato visual, sem observadores",
+"Sim, no mínimo dois",
+"Sim, um por quilômetro",
+"Só se o drone tiver câmera",
+"Sim, sempre que houver vento"
+],
+"e": "Pela definição, VLOS é a operação com contato visual direto do piloto com o drone, sem auxílio de observadores. Com observadores, o voo é EVLOS."
+},
+{
+"g": 2,
+"t": "Observador de óculos",
+"q": "O observador do drone usa óculos de grau. Ele pode atuar no EVLOS?",
+"o": [
+"Pode, lentes corretivas são a exceção permitida",
+"Não, o observador não pode usar nada nos olhos",
+"Pode, mas só se tirar os óculos",
+"Só se os óculos tiverem zoom",
+"Não, só piloto pode usar óculos"
+],
+"e": "O observador mantém contato visual direto com o drone sem equipamentos, com exceção das lentes corretivas, como óculos de grau ou lentes de contato."
+},
+{
+"g": 2,
+"t": "Função do observador",
+"q": "Qual é a função do observador numa operação com drone?",
+"o": [
+"Auxiliar o piloto, mantendo contato visual direto com o drone",
+"Pilotar o drone quando o piloto cansar",
+"Assinar a autorização do voo",
+"Filmar a operação para o relatório",
+"Afastar o público com apito"
+],
+"e": "O observador é a pessoa que auxilia o piloto mantendo contato visual direto com a aeronave, sem equipamentos (exceto lentes corretivas)."
+},
+{
+"g": 2,
+"t": "Separação no EVLOS",
+"q": "No EVLOS, quem mantém a separação de outras aeronaves e evita colisões?",
+"o": [
+"O piloto remoto, com apoio dos observadores",
+"Só o controle de tráfego aéreo",
+"O piloto da outra aeronave, sempre",
+"O fabricante do drone",
+"Ninguém, por ser um voo curto"
+],
+"e": "O EVLOS segue as regras do VLOS: o piloto remoto continua responsável por manter separação e evitar colisões, agora com a ajuda dos observadores."
+},
+{
+"g": 2,
+"t": "Sigla AGL",
+"q": "O limite de 120 m AGL quer dizer:",
+"o": [
+"120 m acima do nível do solo",
+"120 m acima do nível do mar",
+"120 m de distância do piloto",
+"120 m de comprimento de voo",
+"120 m abaixo das nuvens"
+],
+"e": "AGL (above ground level) é a altura acima do solo. O limite de 120 m da categoria aberta é medido a partir do terreno embaixo do drone."
+},
+{
+"g": 2,
+"t": "Metros e pés",
+"q": "Os 120 m de altura máxima da categoria aberta equivalem a aproximadamente:",
+"o": [
+"400 pés",
+"120 pés",
+"1.000 pés",
+"40 pés",
+"4.000 pés"
+],
+"e": "O RBAC 100 escreve o limite como 120 m (400 ft). Um pé tem cerca de 30 cm."
+},
+{
+"g": 2,
+"t": "Altura máxima",
+"q": "Na categoria aberta, qual é a altura máxima de voo?",
+"o": [
+"120 m acima do solo",
+"50 m acima do solo",
+"200 m acima do solo",
+"500 m acima do nível do mar",
+"Não há limite de altura"
+],
+"e": "A categoria aberta vale para voos até 120 m (400 ft) acima do nível do solo."
+},
+{
+"g": 2,
+"t": "Voo acima de 120 m",
+"q": "Uma inspeção de torre exige voar a 150 m de altura. Em que categoria fica?",
+"o": [
+"Na categoria específica",
+"Na categoria aberta, se for rápido",
+"Fora de qualquer regra",
+"Na aberta, se o drone tiver menos de 2 kg",
+"Na aberta, se houver observador"
+],
+"e": "A categoria aberta vai até 120 m acima do solo. Passando disso, a operação não atende aos requisitos da aberta e vai para a categoria específica."
+},
+{
+"g": 2,
+"t": "Espaço aéreo",
+"q": "Qual órgão responde pelo controle do espaço aéreo, onde se pede acesso para voar?",
+"o": [
+"DECEA, do Comando da Aeronáutica",
+"ANAC",
+"Anatel",
+"Polícia Federal",
+"Prefeitura"
+],
+"e": "O DECEA, do Comando da Aeronáutica, controla o espaço aéreo. O pedido de acesso para drones é feito no SARPAS."
+},
+{
+"g": 2,
+"t": "Perdeu de vista",
+"q": "Em VLOS e sem observador, o drone some atrás de uma árvore. O que está acontecendo?",
+"o": [
+"O voo deixou de ser VLOS e o piloto deve recuperar o contato visual direto",
+"Nada muda, a tela mostra o drone",
+"O voo passou a ser EVLOS",
+"O voo passou para a categoria certificada",
+"O piloto pode seguir assim até o fim"
+],
+"e": "VLOS exige contato visual direto. Sem ver o drone e sem observador, o voo sai das condições de VLOS. O correto é trazer o drone de volta para onde dá para vê-lo."
+},
+{
+"g": 2,
+"t": "Óculos FPV",
+"q": "O piloto voa com óculos FPV, vendo só a imagem da câmera, sem observador. Como fica o voo?",
+"o": [
+"É BVLOS, porque não há contato visual direto com o drone",
+"É VLOS, porque ele vê a imagem",
+"É EVLOS, porque o óculos é um equipamento",
+"Fica fora de qualquer regra",
+"É VLOS se for abaixo de 120 m"
+],
+"e": "A imagem da câmera não é contato visual direto. Sem o piloto ver o drone e sem observador, o voo não é VLOS nem EVLOS, então é BVLOS."
+},
+{
+"g": 2,
+"t": "Perda de sinal",
+"q": "Antes de voar, o que é boa prática quanto à perda de sinal entre controle e drone?",
+"o": [
+"Conferir no aplicativo o que o drone faz se perder sinal, como a altura de retorno",
+"Ignorar, isso nunca acontece",
+"Desligar o retorno automático",
+"Voar só com o celular em modo avião",
+"Deixar a bateria abaixo de 20%"
+],
+"e": "O RBAC 100 pede planejamento e conhecimento do equipamento. Saber o que o drone faz ao perder sinal, como subir a uma altura de retorno acima de prédios e árvores, evita acidentes."
+},
+{
+"g": 2,
+"t": "Neblina",
+"q": "Durante um voo VLOS, uma neblina baixa encobre o drone e o piloto deixa de vê-lo. O que fazer?",
+"o": [
+"Descer e trazer o drone para onde volte a ser visto, encerrando o voo se preciso",
+"Subir acima da neblina para ver melhor pela câmera",
+"Continuar, porque a tela mostra o caminho",
+"Esperar a neblina passar com o drone parado lá em cima",
+"Mudar o voo para EVLOS sem observador"
+],
+"e": "VLOS e EVLOS exigem condições meteorológicas visuais e contato visual direto. Se a neblina tira essa visão, o piloto deve recuperar o contato visual ou encerrar o voo."
+},
+{
+"g": 3,
+"t": "Peso máximo na aberta",
+"q": "Qual é o peso máximo de um drone na categoria aberta?",
+"o": [
+"25 kg",
+"2 kg",
+"10 kg",
+"50 kg",
+"150 kg"
+],
+"e": "A categoria aberta do RBAC 100 vale para aeronaves com peso em voo de até 25 kg."
+},
+{
+"g": 3,
+"t": "Peso com carga",
+"q": "Um drone de 22 kg vai levar um equipamento de 5 kg. Pode ficar na categoria aberta?",
+"o": [
+"Não, o peso em voo passa de 25 kg",
+"Sim, a carga não conta",
+"Sim, se o voo for abaixo de 50 m",
+"Sim, se o equipamento for da prefeitura",
+"Sim, se a carga for presa com fita"
+],
+"e": "O limite da categoria aberta é de 25 kg de peso em voo, o que inclui a carga. 22 kg mais 5 kg dão 27 kg, acima do limite."
+},
+{
+"g": 3,
+"t": "Avaliação facultativa",
+"q": "Na categoria aberta, quando a avaliação de risco passa a ser facultativa?",
+"o": [
+"Quando o voo é a mais de 150 m na horizontal de pessoas não envolvidas e não anuentes, ou com barreira adequada",
+"Quando o drone é novo",
+"Quando o piloto tem mais de 5 anos de experiência",
+"Quando o voo dura menos de 10 minutos",
+"Nunca, é sempre obrigatória"
+],
+"e": "O RBAC 100 torna a avaliação de risco facultativa quando a operação acontece a mais de 150 m horizontais de pessoas não envolvidas e não anuentes, ou com barreira mecânica suficiente."
+},
+{
+"g": 3,
+"t": "Avaliação vencida",
+"q": "A avaliação de risco de um cenário da categoria aberta foi feita há 13 meses. O que fazer antes do próximo voo nesse cenário?",
+"o": [
+"Atualizar a avaliação, porque ela precisa ser dos últimos 12 meses",
+"Nada, ela vale para sempre",
+"Esperar completar 24 meses",
+"Pedir ao DECEA para renovar",
+"Trocar o drone"
+],
+"e": "Na categoria aberta, a avaliação de risco de cada cenário precisa ter sido atualizada nos 12 meses calendáricos anteriores à operação."
+},
+{
+"g": 3,
+"t": "Responsabilidade na aberta",
+"q": "Na categoria aberta, de quem é a responsabilidade pela operação?",
+"o": [
+"Total do operador",
+"Da ANAC, que autorizou o drone",
+"Do DECEA, que liberou o espaço aéreo",
+"Do fabricante",
+"De quem contratou o serviço, sempre"
+],
+"e": "O RBAC 100 diz que a operação na categoria aberta é feita em área distante de terceiros, sob total responsabilidade do operador."
+},
+{
+"g": 3,
+"t": "Pessoa envolvida",
+"q": "Quem é considerado pessoa envolvida na operação?",
+"o": [
+"Quem é indispensável para o sucesso da operação, como o piloto e o observador",
+"Qualquer pessoa que esteja olhando o voo",
+"Os moradores da rua",
+"Quem aparece nas imagens",
+"Os motoristas que passam pela estrada"
+],
+"e": "Pela definição do RBAC 100, pessoa envolvida é aquela indispensável para o sucesso da operação. Quem só está por perto é pessoa não envolvida."
+},
+{
+"g": 3,
+"t": "Curioso chegando",
+"q": "Durante o voo na categoria aberta, um curioso se aproxima e fica a uns 10 m do drone. O que fazer?",
+"o": [
+"Afastar o drone ou pausar o voo até recuperar os 30 m da pessoa",
+"Continuar normalmente",
+"Pedir que ele filme também",
+"Descer o drone para perto dele",
+"Ignorar, porque ele chegou por conta própria"
+],
+"e": "O curioso é pessoa não envolvida e não anuente. Na categoria aberta o voo deve manter pelo menos 30 m horizontais dela, salvo barreira suficiente."
+},
+{
+"g": 3,
+"t": "Barreira mecânica",
+"q": "O drone voa a 15 m de um grupo de pessoas, mas há uma barreira entre eles. Isso pode ser aceito na categoria aberta?",
+"o": [
+"Sim, se a barreira for forte o bastante para protegê-las",
+"Não, a barreira nunca conta",
+"Sim, qualquer cerca de fita resolve",
+"Sim, se as pessoas estiverem de costas",
+"Só se o drone tiver menos de 250 g"
+],
+"e": "A distância de 30 m pode ser dispensada quando há barreira mecânica suficientemente forte para proteger as pessoas não envolvidas e não anuentes."
+},
+{
+"g": 3,
+"t": "Risco da pessoa anuente",
+"q": "Ter pessoas anuentes perto do drone garante que o risco esteja controlado?",
+"o": [
+"Não. A ANAC alerta que o risco para a pessoa anuente não é controlado por ela",
+"Sim, a anuência elimina o risco",
+"Sim, se a pessoa tiver mais de 18 anos",
+"Sim, se o drone for pequeno",
+"Sim, se a pessoa assinar a ata da reunião"
+],
+"e": "A pessoa anuente aceita o risco por livre vontade. A ANAC deixa claro que esse risco não é controlado por ela, então o operador continua precisando agir com cuidado."
+},
+{
+"g": 3,
+"t": "Quem define a área",
+"q": "Na categoria aberta, quem define a área distante de terceiros da operação?",
+"o": [
+"O operador",
+"A ANAC, para cada voo",
+"O DECEA",
+"A prefeitura",
+"Os moradores"
+],
+"e": "Pela definição do RBAC 100, a área distante de terceiros é definida pelo operador, de forma que pessoas não envolvidas e não anuentes não fiquem sob risco inaceitável."
+},
+{
+"g": 3,
+"t": "Voo sobre multidão",
+"q": "Uma produtora quer filmar um show voando sobre o público. Essa operação cabe na categoria aberta?",
+"o": [
+"Não. Ela não fica em área distante de terceiros e precisa ir para a categoria específica",
+"Sim, se o drone tiver menos de 25 kg",
+"Sim, se o voo for abaixo de 120 m",
+"Sim, se o show for gratuito",
+"Sim, se houver seguro"
+],
+"e": "A categoria aberta exige área distante de terceiros, com 30 m de pessoas não envolvidas e não anuentes. Voar sobre o público não atende a isso, e a operação vai para a categoria específica."
+},
+{
+"g": 3,
+"t": "Observadores na aberta",
+"q": "Na categoria aberta, a operação pode ser EVLOS, com observadores?",
+"o": [
+"Sim, a categoria aberta admite VLOS ou EVLOS",
+"Não, só VLOS",
+"Não, só BVLOS",
+"Só com autorização da Anatel",
+"Só à noite"
+],
+"e": "A categoria aberta aceita operações VLOS ou EVLOS. O que ela não aceita é BVLOS."
+},
+{
+"g": 3,
+"t": "Como medir os 30 m",
+"q": "A distância mínima de 30 m de pessoas não envolvidas é medida como?",
+"o": [
+"Na horizontal",
+"Na vertical, pela altura do drone",
+"Em linha reta até o piloto",
+"Pelo caminho percorrido pelo drone",
+"Pelo alcance do controle"
+],
+"e": "O RBAC 100 fala em distância horizontal mínima de 30 m das pessoas não envolvidas e não anuentes."
+},
+{
+"g": 3,
+"t": "Voo a 100 m de pessoas",
+"q": "Um voo na categoria aberta vai acontecer a 100 m de uma praça com gente, sem barreira. A avaliação de risco é necessária?",
+"o": [
+"Sim, porque o voo está a menos de 150 m de pessoas não envolvidas",
+"Não, porque já passou de 30 m",
+"Não, porque o drone é leve",
+"Só se a praça for pública",
+"Só se o voo for à noite"
+],
+"e": "A avaliação de risco só fica facultativa a mais de 150 m de pessoas não envolvidas e não anuentes (ou com barreira). A 100 m, ela é exigida, atualizada nos últimos 12 meses."
+},
+{
+"g": 3,
+"t": "Exemplo na aberta",
+"q": "Qual destas operações cabe na categoria aberta?",
+"o": [
+"Drone de 3 kg, EVLOS com observador, a 110 m de altura, a 40 m de pessoas, com avaliação de risco em dia",
+"Drone de 3 kg, BVLOS, a 60 m de altura",
+"Drone de 26 kg, VLOS, a 50 m de altura",
+"Drone de 2 kg, VLOS, a 130 m de altura",
+"Drone de 1 kg, VLOS, a 10 m de pessoas não anuentes"
+],
+"e": "A aberta exige até 25 kg, VLOS ou EVLOS, até 120 m, 30 m de pessoas não envolvidas e, a menos de 150 m delas, avaliação de risco atualizada. Só a primeira opção cumpre tudo."
+},
+{
+"g": 3,
+"t": "Órgão público e limites",
+"q": "Numa emergência, a Defesa Civil pode passar dos limites da categoria aberta só por ser órgão público?",
+"o": [
+"Não. O RBAC 100 não cria exceção de limites para órgão público, e fora deles a operação vai para a específica",
+"Sim, órgão público não segue o RBAC 100",
+"Sim, em qualquer situação",
+"Sim, se avisar a imprensa",
+"Sim, se o voo durar menos de 1 hora"
+],
+"e": "O RBAC 100 não traz exceção nos limites da categoria aberta para órgãos públicos. Entidades estatais têm exceções pontuais, como no seguro, mas uma operação fora dos limites da aberta vai para a categoria específica."
+},
+{
+"g": 3,
+"t": "Decolar perto de gente",
+"q": "Na categoria aberta, a decolagem pode ser feita no meio de uma calçada movimentada?",
+"o": [
+"Não, pousos e decolagens na aberta devem ser em área distante de terceiros",
+"Sim, a regra de distância só vale no ar",
+"Sim, se o piloto avisar as pessoas",
+"Sim, se for rápido",
+"Sim, se o drone for de 2 kg"
+],
+"e": "Na categoria aberta, pousos e decolagens também devem ser feitos em área distante de terceiros."
+},
+{
+"g": 4,
+"t": "Quando é específica",
+"q": "Quando uma operação vai para a categoria específica?",
+"o": [
+"Quando não atende aos requisitos da categoria aberta e não é caso de certificada",
+"Sempre que o drone tiver câmera",
+"Sempre que o piloto for menor de idade",
+"Só quando o voo for internacional",
+"Quando o drone tiver menos de 250 g"
+],
+"e": "Pelo RBAC 100, a categoria específica cobre as operações que não atendem aos requisitos da aberta, desde que não se enquadrem na certificada."
+},
+{
+"g": 4,
+"t": "Cenário padrão",
+"q": "O que é um cenário padrão no RBAC 100?",
+"o": [
+"Um tipo de operação da categoria específica com critérios definidos pela ANAC em Instrução Suplementar",
+"Um modelo de drone vendido em lojas",
+"Um formulário do SARPAS",
+"A previsão do tempo padrão do aplicativo",
+"O voo de teste feito pelo fabricante"
+],
+"e": "Cenário padrão é um tipo de operação da categoria específica cujos critérios a ANAC define em Instrução Suplementar. Seguir um cenário padrão é um dos caminhos para operar na específica."
+},
+{
+"g": 4,
+"t": "Caminhos da específica",
+"q": "Para operar na categoria específica, quais são os caminhos previstos?",
+"o": [
+"Cumprir um cenário padrão da ANAC ou obter autorização operacional da ANAC",
+"Só avisar a prefeitura",
+"Ter um drone de marca conhecida",
+"Fazer o voo abaixo de 120 m",
+"Pedir autorização à Anatel"
+],
+"e": "Na categoria específica, a operação precisa seguir um cenário padrão publicado pela ANAC, ou atender aos critérios de risco e ter autorização operacional da ANAC."
+},
+{
+"g": 4,
+"t": "O que é o COE",
+"q": "O que é o COE no RBAC 100?",
+"o": [
+"O documento da ANAC que comprova o cadastro de operador na categoria específica",
+"O código do drone no SARPAS",
+"A licença do observador",
+"O certificado de origem do drone",
+"O comprovante do seguro"
+],
+"e": "COE é o documento emitido pela ANAC que comprova o cadastro do operador na categoria específica, quando o cenário ou a complexidade da operação exigir."
+},
+{
+"g": 4,
+"t": "Validade do COE",
+"q": "Por quanto tempo vale o COE?",
+"o": [
+"Enquanto houver operações e ele não for suspenso ou cassado",
+"Exatamente 12 meses",
+"Exatamente 24 meses",
+"Só para um voo",
+"Até o drone trocar de bateria"
+],
+"e": "O COE vale enquanto o operador mantiver operações e não houver suspensão ou cassação."
+},
+{
+"g": 4,
+"t": "Gestor responsável",
+"q": "Quem é o gestor responsável de um operador com COE?",
+"o": [
+"Uma única pessoa, com autoridade final e responsabilidade pela segurança operacional",
+"Qualquer piloto da equipe, em rodízio",
+"O fabricante do drone",
+"Um servidor da ANAC",
+"Um grupo de três pessoas com votos iguais"
+],
+"e": "O RBAC 100 exige um gestor responsável: uma pessoa única, com autoridade final sobre as operações e responsável pela segurança operacional."
+},
+{
+"g": 4,
+"t": "Troca do gestor",
+"q": "Se o gestor responsável ficar impedido de exercer a função, em quanto tempo deve ser substituído?",
+"o": [
+"Em 30 dias",
+"Em 24 horas",
+"Em 1 ano",
+"Não precisa substituir",
+"Só quando a ANAC pedir"
+],
+"e": "Pelo RBAC 100, se o gestor responsável ficar inapto, o operador deve substituí-lo em até 30 dias."
+},
+{
+"g": 4,
+"t": "Emendas ao manual",
+"q": "Com quanta antecedência as emendas ao manual de operações devem ser enviadas à ANAC?",
+"o": [
+"10 dias corridos",
+"1 dia",
+"90 dias",
+"Não precisam ser enviadas",
+"Só depois de aplicadas"
+],
+"e": "O RBAC 100 pede que as emendas ao manual de operações sejam enviadas à ANAC com 10 dias corridos de antecedência."
+},
+{
+"g": 4,
+"t": "Guarda de registros",
+"q": "Por quanto tempo, no mínimo, ficam guardados os registros de identificação das pessoas envolvidas, previstos no manual de operações?",
+"o": [
+"5 anos",
+"6 meses",
+"1 ano",
+"10 anos",
+"Não precisam ser guardados"
+],
+"e": "O manual de operações deve prever a identificação dos envolvidos, com arquivamento por no mínimo 5 anos."
+},
+{
+"g": 4,
+"t": "Registro de voos",
+"q": "Quem deve manter registros de todos os voos, pelo RBAC 100?",
+"o": [
+"Operadores da categoria específica (salvo dispensa) e da certificada",
+"Só quem voa drone de até 250 g",
+"Ninguém, os registros são opcionais",
+"Só o DECEA",
+"Só a Anatel"
+],
+"e": "O RBAC 100 manda os operadores da categoria específica, salvo dispensa, e os da certificada manterem registros de todos os voos."
+},
+{
+"g": 4,
+"t": "Briefing de segurança",
+"q": "Num operador com COE, o que os envolvidos devem receber antes da operação?",
+"o": [
+"Briefing sobre segurança na área de voo, emergências e comunicação com os pilotos",
+"Um brinde da empresa",
+"Uma cópia da nota fiscal do drone",
+"Um curso de fotografia",
+"Nada, basta o piloto saber"
+],
+"e": "O RBAC 100 prevê briefing de segurança aos envolvidos, com orientações sobre segurança na área de voo, emergências e comunicação com os pilotos, entre outros temas."
+},
+{
+"g": 4,
+"t": "Treinamento do piloto",
+"q": "Num operador com COE, quando o piloto pode ser designado para operar?",
+"o": [
+"Depois de treinamento adequado, que inclui prevenção de distrações",
+"Assim que comprar o próprio drone",
+"Depois de assistir a um vídeo do fabricante",
+"No primeiro dia, sem treinamento",
+"Só depois de 1.000 horas de voo"
+],
+"e": "O RBAC 100 diz que o piloto só pode ser designado depois de treinamento adequado, incluindo a prevenção de distrações."
+},
+{
+"g": 4,
+"t": "Piloto na específica",
+"q": "Além do exame teórico, o que pode ser exigido do piloto na categoria específica?",
+"o": [
+"Cumprir o que o cenário padrão pede, ou ter licença e habilitação aceitas pela ANAC",
+"Nada além do exame, nunca",
+"Ter mais de 50 anos",
+"Ter drone próprio",
+"Ter curso de mecânica"
+],
+"e": "Na específica, além do exame, o piloto deve cumprir uma das condições do RBAC 100, como o especificado no cenário padrão ou licença com habilitação exigida pela ANAC. Isso pode ser dispensado conforme o risco."
+},
+{
+"g": 4,
+"t": "Identificação na específica",
+"q": "Para operar nas categorias específica ou certificada, que exigência extra de identificação o drone deve cumprir?",
+"o": [
+"Os requisitos do RBAC 45, como placa de identificação e marcas",
+"Pintura nas cores da bandeira",
+"Adesivo da loja onde foi comprado",
+"Nenhuma, basta o cadastro",
+"Um QR code com o telefone do piloto"
+],
+"e": "Nas categorias específica e certificada, a aeronave deve atender a requisitos do RBAC 45, como placa de identificação e marcas."
+},
+{
+"g": 4,
+"t": "Certificado de tipo",
+"q": "Na categoria certificada, o que a aeronave precisa ter?",
+"o": [
+"Certificado de tipo, conforme o RBAC 21, cobrindo o sistema completo",
+"Só o cadastro no SISANT",
+"Só a nota fiscal",
+"Selo da Anatel no controle e nada mais",
+"Autorização da prefeitura"
+],
+"e": "Na categoria certificada, a aeronave precisa de certificado de tipo conforme o RBAC 21, que cobre o sistema completo (UAS)."
+},
+{
+"g": 4,
+"t": "Projeto na específica",
+"q": "Na categoria específica, o projeto do drone precisa ser autorizado pela ANAC?",
+"o": [
+"Sim, salvo exceções, como drone com certificado de tipo ou cenário padrão que dispense",
+"Não, nunca",
+"Só se o drone for importado",
+"Só se tiver mais de 100 kg",
+"Só se voar à noite"
+],
+"e": "O RBAC 100 exige que o projeto seja autorizado pela ANAC na categoria específica, com exceções como aeronave com certificado de tipo ou quando o cenário padrão dispensa."
+},
+{
+"g": 4,
+"t": "Requisito de projeto",
+"q": "Qual destes está entre os requisitos de projeto para drones da categoria específica?",
+"o": [
+"Ser controlável sem exigir habilidade excepcional do piloto",
+"Ter câmera de no mínimo 50 megapixels",
+"Ser de cor laranja",
+"Pesar menos de 2 kg",
+"Ter alto-falante"
+],
+"e": "Entre os requisitos de projeto do RBAC 100 para a específica estão controlabilidade sem habilidade excepcional, navegação confiável, recuperação de emergências e luzes anticolisão e de navegação, quando aplicável."
+}
 ];
-
+const TEMAS=["Órgãos, cadastro, seguro e documentos","Responsabilidades do piloto","Linha de visada e espaço aéreo","Categoria aberta e terceiros","Categorias específica e certificada"];
+const POR_TEMA=4, N=TEMAS.length*POR_TEMA;
 const $ = id => document.getElementById(id);
 const L = "abcde";
 const shuf = n => { const a=[...Array(n).keys()]; for(let i=n-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; };
 let S;
 
-function fresh(){ return {ord:Q.map(x=>shuf(x.o.length)), ans:Q.map(()=>null)}; }
+function fresh(){
+ let sel=[];
+ TEMAS.forEach((_,g)=>{ const pool=Q.map((x,i)=>i).filter(i=>Q[i].g===g); sel.push(...shuf(pool.length).slice(0,POR_TEMA).map(k=>pool[k])); });
+ sel=shuf(sel.length).map(k=>sel[k]);
+ return {sel, ord:sel.map(i=>shuf(Q[i].o.length)), ans:sel.map(()=>null)};
+}
 
 function render(){
- $("nTot").textContent = Q.length;
- $("lista").innerHTML = Q.map((x,i)=>`
-  <article class="q" id="q${i}">
-   <p class="tag">Questão ${i+1} · ${x.t}</p>
+ $("nTot").textContent = N;
+ $("lista").innerHTML = S.sel.map((qi,j)=>{ const x=Q[qi]; return `
+  <article class="q" id="q${j}">
+   <p class="tag">Questão ${j+1} · ${TEMAS[x.g]}</p>
    <h2>${x.q}</h2>
-   <div class="opts">${S.ord[i].map((k,p)=>`<button class="opt" type="button" id="o${i}-${p}" data-q="${i}" data-k="${k}"><span class="let">${L[p]}</span><span>${x.o[k]}</span></button>`).join("")}</div>
+   <div class="opts">${S.ord[j].map((k,p)=>`<button class="opt" type="button" id="o${j}-${p}" data-q="${j}" data-k="${k}"><span class="let">${L[p]}</span><span>${x.o[k]}</span></button>`).join("")}</div>
    <div class="slot"></div>
-  </article>`).join("");
- Q.forEach((x,i)=>{ if(S.ans[i]!==null) mark(i); });
+  </article>`; }).join("");
+ S.sel.forEach((_,j)=>{ if(S.ans[j]!==null) mark(j); });
  tally();
 }
 
-function mark(i){
- const box=$("q"+i), pick=S.ans[i], ok=pick===0;
+function mark(j){
+ const box=$("q"+j), pick=S.ans[j], ok=pick===0;
  box.querySelectorAll(".opt").forEach(b=>{
   const k=+b.dataset.k; b.disabled=true;
   if(k===0) b.classList.add("right");
   else if(k===pick) b.classList.add("wrong");
  });
- box.querySelector(".slot").innerHTML=`<div class="exp ${ok?"ok":"no"}"><strong>${ok?"Certo!":"Não foi dessa vez."}</strong>${Q[i].e}</div>`;
+ box.querySelector(".slot").innerHTML=`<div class="exp ${ok?"ok":"no"}"><strong>${ok?"Certo!":"Não foi dessa vez."}</strong>${Q[S.sel[j]].e}</div>`;
 }
 
 function tally(){
  const done=S.ans.filter(a=>a!==null).length, ok=S.ans.filter(a=>a===0).length;
  $("nResp").textContent=done; $("nOk").textContent=ok;
- $("fill").style.width=(done/Q.length*100)+"%";
- const end=done===Q.length;
+ $("fill").style.width=(done/N*100)+"%";
+ const end=done===N;
  $("fim").hidden=!end;
  if(end){
-  $("placar").textContent=`${ok}/${Q.length}`;
-  const pct=Math.round(ok/Q.length*100);
+  $("placar").textContent=`${ok}/${N}`;
+  const pct=Math.round(ok/N*100);
   $("msg").textContent = pct>=70
-   ? `${pct}% de acertos. Você está acima da meta de 70%. Releia as explicações das que errou e faça de novo para fixar.`
-   : `${pct}% de acertos. Ainda abaixo da meta de 70%. Releia as explicações e refaça: as alternativas vão mudar de ordem.`;
+   ? `${pct}% de acertos. Você está acima da meta de 70%. Releia as explicações das que errou e faça de novo: saem outras questões.`
+   : `${pct}% de acertos. Ainda abaixo da meta de 70%. Releia as explicações e refaça: saem outras questões e as alternativas mudam de ordem.`;
+  linkEnvio();
  }
 }
 
 $("lista").addEventListener("click",ev=>{
  const b=ev.target.closest(".opt"); if(!b||b.disabled) return;
- const i=+b.dataset.q; S.ans[i]=+b.dataset.k; mark(i); tally();
+ const j=+b.dataset.q; S.ans[j]=+b.dataset.k; mark(j); tally();
  if(S.ans.every(a=>a!==null)) $("fim").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"center"});
 });
 
-const TEMAS=[
- ["Órgãos, cadastro e exame",[0,1,2,19]],
- ["Responsabilidades do piloto",[3,4,5,6,7,18]],
- ["Linha de visada (VLOS, EVLOS, BVLOS)",[8,9,10,11]],
- ["Categoria aberta e terceiros",[12,13,14]],
- ["Risco e categorias específica e certificada",[15,16,17]]
-];
 const curto = t => t.length>120 ? t.slice(0,117).replace(/[\s,;.]+\S*$/,"")+"…" : t;
 function resumo(){
- const ok=S.ans.filter(a=>a===0).length, pct=Math.round(ok/Q.length*100);
+ const ok=S.ans.filter(a=>a===0).length, pct=Math.round(ok/N*100);
  const agora=new Date().toLocaleString("pt-BR",{day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit"});
  const linhas=["Simulado piloto de drone",
   `Nome: ${$("nome").value.trim()}`,
   `Data: ${agora}`,
   "",
-  `Acertou ${ok} de ${Q.length} (${pct}%), ${pct>=70?"acima":"abaixo"} da meta sugerida de 70%.`,
+  `Acertou ${ok} de ${N} (${pct}%), ${pct>=70?"acima":"abaixo"} da meta sugerida de 70%.`,
   "",
   "Erros por tema:"];
- TEMAS.forEach(([nome,qs])=>{ const e=qs.filter(i=>S.ans[i]!==0).length; linhas.push(`- ${nome}: ${e} de ${qs.length} erradas`); });
- const err=Q.map((x,i)=>i).filter(i=>S.ans[i]!==0);
+ TEMAS.forEach((nome,g)=>{ const js=S.sel.map((qi,j)=>j).filter(j=>Q[S.sel[j]].g===g); const e=js.filter(j=>S.ans[j]!==0).length; linhas.push(`- ${nome}: ${e} de ${js.length} erradas`); });
+ const err=S.sel.map((qi,j)=>j).filter(j=>S.ans[j]!==0);
  if(!err.length){ linhas.push("","Acertou todas as questões."); }
  else {
   linhas.push("",`Questões erradas (${err.length}):`);
-  err.forEach(i=>{ linhas.push("",`Q${i+1}. ${Q[i].t}`,`Marcou: ${curto(Q[i].o[S.ans[i]])}`,`Certa: ${curto(Q[i].o[0])}`); });
+  err.forEach(j=>{ const x=Q[S.sel[j]]; linhas.push("",`${TEMAS[x.g]}: ${x.t}`,`Marcou: ${curto(x.o[S.ans[j]])}`,`Certa: ${curto(x.o[0])}`); });
  }
  return linhas.join("\n");
 }
@@ -318,7 +1513,7 @@ $("enviar").addEventListener("click",ev=>{
 $("refazer").addEventListener("click",()=>{ S=fresh(); render(); window.scrollTo({top:0}); });
 
 window.claude?.hot?.snapshot(()=>S);
-const start = d => { S = (d && Array.isArray(d.ans) && d.ans.length===Q.length && Array.isArray(d.ord) && d.ord.length===Q.length) ? d : fresh(); render(); };
+const start = d => { S = (d && Array.isArray(d.sel) && d.sel.length===N && Array.isArray(d.ans) && d.ans.length===N && Array.isArray(d.ord)) ? d : fresh(); render(); };
 window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
 }
 </script>
