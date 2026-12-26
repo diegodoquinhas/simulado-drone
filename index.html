@@ -281,15 +281,32 @@ $("lista").addEventListener("click",ev=>{
  if(S.ans.every(a=>a!==null)) $("fim").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"center"});
 });
 
+const TEMAS=[
+ ["Órgãos, cadastro e exame",[0,1,2,19]],
+ ["Responsabilidades do piloto",[3,4,5,6,7,18]],
+ ["Linha de visada (VLOS, EVLOS, BVLOS)",[8,9,10,11]],
+ ["Categoria aberta e terceiros",[12,13,14]],
+ ["Risco e categorias específica e certificada",[15,16,17]]
+];
+const curto = t => t.length>120 ? t.slice(0,117).replace(/[\s,;.]+\S*$/,"")+"…" : t;
 function resumo(){
  const ok=S.ans.filter(a=>a===0).length, pct=Math.round(ok/Q.length*100);
- const err=Q.map((x,i)=>S.ans[i]!==0?`- Questão ${i+1}: ${x.t}`:null).filter(Boolean);
  const agora=new Date().toLocaleString("pt-BR",{day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit"});
- return ["Simulado piloto de drone",
+ const linhas=["Simulado piloto de drone",
   `Nome: ${$("nome").value.trim()}`,
   `Data: ${agora}`,
-  `Resultado: ${ok}/${Q.length} (${pct}%)`,
-  err.length?`Questões erradas (${err.length}):\n${err.join("\n")}`:"Questões erradas: nenhuma"].join("\n");
+  "",
+  `Acertou ${ok} de ${Q.length} (${pct}%), ${pct>=70?"acima":"abaixo"} da meta sugerida de 70%.`,
+  "",
+  "Erros por tema:"];
+ TEMAS.forEach(([nome,qs])=>{ const e=qs.filter(i=>S.ans[i]!==0).length; linhas.push(`- ${nome}: ${e} de ${qs.length} erradas`); });
+ const err=Q.map((x,i)=>i).filter(i=>S.ans[i]!==0);
+ if(!err.length){ linhas.push("","Acertou todas as questões."); }
+ else {
+  linhas.push("",`Questões erradas (${err.length}):`);
+  err.forEach(i=>{ linhas.push("",`Q${i+1}. ${Q[i].t}`,`Marcou: ${curto(Q[i].o[S.ans[i]])}`,`Certa: ${curto(Q[i].o[0])}`); });
+ }
+ return linhas.join("\n");
 }
 function linkEnvio(){ $("enviar").href="https://wa.me/5553997007575?text="+encodeURIComponent(resumo()); }
 $("nome").addEventListener("input",()=>{ linkEnvio(); const n=$("notaEnvio"); n.classList.remove("aviso"); n.textContent="O WhatsApp abre na conversa com a Defesa Civil, com o resultado já escrito. Só falta tocar em enviar."; });
