@@ -131,7 +131,7 @@ footer p{margin:0 0 8px}
     <label for="nome">Seu nome</label>
     <input id="nome" type="text" autocomplete="name" maxlength="60" placeholder="Digite seu nome">
     <a class="wa" id="enviar" href="#" target="_blank" rel="noopener">Enviar resultado pelo WhatsApp</a>
-    <p class="nota" id="notaEnvio">O WhatsApp abre com o resultado já escrito. Escolha o contato e toque em enviar.</p>
+    <p class="nota" id="notaEnvio">O WhatsApp abre na conversa com a Defesa Civil, com o resultado já escrito. Só falta tocar em enviar.</p>
    </div>
    <button class="main" id="refazer" type="button">Refazer o simulado</button>
   </section>
@@ -291,8 +291,8 @@ function resumo(){
   `Resultado: ${ok}/${Q.length} (${pct}%)`,
   err.length?`Questões erradas (${err.length}):\n${err.join("\n")}`:"Questões erradas: nenhuma"].join("\n");
 }
-function linkEnvio(){ $("enviar").href="https://wa.me/?text="+encodeURIComponent(resumo()); }
-$("nome").addEventListener("input",()=>{ linkEnvio(); const n=$("notaEnvio"); n.classList.remove("aviso"); n.textContent="O WhatsApp abre com o resultado já escrito. Escolha o contato e toque em enviar."; });
+function linkEnvio(){ $("enviar").href="https://wa.me/5553997007575?text="+encodeURIComponent(resumo()); }
+$("nome").addEventListener("input",()=>{ linkEnvio(); const n=$("notaEnvio"); n.classList.remove("aviso"); n.textContent="O WhatsApp abre na conversa com a Defesa Civil, com o resultado já escrito. Só falta tocar em enviar."; });
 $("enviar").addEventListener("click",ev=>{
  if(!$("nome").value.trim()){ ev.preventDefault(); const n=$("notaEnvio"); n.classList.add("aviso"); n.textContent="Digite seu nome antes de enviar."; $("nome").focus(); return; }
  linkEnvio();
