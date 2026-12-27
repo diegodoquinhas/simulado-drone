@@ -1,0 +1,24 @@
+/* Identidade do curso SARPAS: sempre claro, céu suave, verde-água e um toque de amarelo de sinalização */
+:root,:root[data-theme=dark],:root[data-theme=light]{color-scheme:light;
+--bg:#f3f9fb;
+--card:#ffffff;
+--ink:#12313c;
+--soft:#557582;
+--line:#d6e8ee;
+--sky1:#cfeefa;
+--sky2:#f3fbfe;
+--acc:#00796b;
+--ok:#0f7a3e;--okbg:#e3f5ea;--bad:#b3261e;--badbg:#fde8e6;
+--sinal:#ffc400}
+header{border-bottom:5px solid var(--sinal)}
+h1{color:#0b3a47}
+header p.lead{color:#28505e}
+.kicker{color:#00796b}
+.top a{background:rgba(255,255,255,.8)}
+.mods .n,.steps li::before{background:var(--sinal);color:#1c1c1c}
+.mods a:hover{border-color:var(--acc)}
+.btn.main{background:var(--acc);border-color:var(--acc);color:#fff}
+.alert{border-left-color:var(--sinal)}
+.result{border-color:var(--acc)}
+.result b{color:var(--acc)}
+.leaflet-popup-content{color:#12313c}
