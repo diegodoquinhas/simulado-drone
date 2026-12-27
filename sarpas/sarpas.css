@@ -22,5 +22,5 @@ header p.lead{color:#28505e}
 .result{border-color:var(--acc)}
 .result b{color:var(--acc)}
 .leaflet-popup-content{color:#12313c}
-header{background:linear-gradient(90deg,rgba(243,251,254,.97) 0%,rgba(243,251,254,.9) 50%,rgba(243,251,254,.6) 100%),url(img/cabecalho-zona-aeroporto.jpg) center 45%/cover no-repeat}
-@media(max-width:700px){header{background:linear-gradient(rgba(243,251,254,.9),rgba(243,251,254,.9)),url(img/cabecalho-zona-aeroporto.jpg) center/cover no-repeat}}
+header{background:linear-gradient(90deg,rgba(243,251,254,.95) 0%,rgba(243,251,254,.84) 45%,rgba(243,251,254,.38) 100%),url(img/cabecalho-zona-aeroporto.jpg) center 45%/cover no-repeat}
+@media(max-width:700px){header{background:linear-gradient(rgba(243,251,254,.86),rgba(243,251,254,.86)),url(img/cabecalho-zona-aeroporto.jpg) center/cover no-repeat}}
