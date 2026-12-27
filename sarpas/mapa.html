@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mapa de alturas para drone em Pelotas · Curso SARPAS</title>
+<meta name="description" content="Mapa interativo com a altura liberada para drone perto do aeroporto de Pelotas e as sangas que a Defesa Civil precisa mapear.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../curso/curso.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+</head>
+<body>
+<header class="band"><div class="wrap">
+<nav class="top" aria-label="Navegação"><a href="./">Todos os módulos</a><a href="mapa.html">Mapa de alturas</a><a href="../curso/">Curso de piloto</a></nav>
+<p class="kicker">MAPA</p>
+<h1>Até que altura dá para voar</h1>
+<p class="lead">Faixas da zona do aeroporto de Pelotas e as sangas que precisamos mapear. Toque em qualquer ponto do mapa para ver a altura liberada ali.</p>
+</div></header>
+<main class="band"><div class="wrap">
+<section class="card alert"><h2>É uma estimativa</h2><p>O mapa aplica a tabela da ICA 100-40 às cabeceiras oficiais da pista. Serve para estudar e planejar. <b>No pedido, vale sempre o resultado do SARPAS.</b> O presídio (até 10 m) e o 9º BI Mtz não estão aqui: veja no mapa do SARPAS.</p></section>
+<ul class="legend"><li><i style="background:#b71c1c"></i>Proibido sem Termo</li><li><i style="background:#f4511e"></i>Até 30 m</li><li><i style="background:#fb8c00"></i>Até 60 m</li><li><i style="background:#fdd835"></i>Até 90 m</li><li><i style="background:#1e88e5"></i>Até 120 m (só nas linhas das sangas)</li></ul>
+<div id="mapa" role="region" aria-label="Mapa de alturas liberadas para drone em Pelotas"></div>
+<section class="card"><h2>Sangas e canais em destaque</h2><p class="note" id="sangas-aviso">Carregando os cursos d'água do OpenStreetMap…</p><ul class="sangas" id="sangas"></ul><p class="note">Os quilômetros são do trecho que aparece no mapa, dentro de Pelotas. Proibido sem Termo quer dizer: precisa de Termo de Coordenação com o aeroporto e 4 dias de antecedência.</p></section>
+<section class="card"><h2>Pontos testados em 27/12/2026</h2><ul><li><b>Praça Coronel Pedro Osório:</b> 50 m, aprovação automática.</li><li><b>Sede da Defesa Civil:</b> até 30 m, aprovação automática; 40 m cai na zona.</li><li><b>Getúlio Vargas:</b> não aceito em qualquer altura.</li></ul></section>
+<nav class="nav" aria-label="Curso"><a class="btn" href="modulo-4.html">← Módulo 4</a><a class="btn main" href="modulo-5.html">Casos de Pelotas →</a></nav>
+</div></main>
+<footer class="band"><div class="wrap">
+<p>Material de estudo feito para a equipe da Defesa Civil de Pelotas. Não é material oficial do DECEA nem da ANAC. Os casos são testes feitos no SARPAS em 27/12/2026; o sistema e as regras podem mudar.</p>
+<p>Fontes: <a href="https://www.gov.br/defesa/pt-br/assuntos/aerolevantamento/arquivos/2026/ica-100-40_18_03_2026_-01_07_2026-vigencia.pdf">ICA 100-40 do DECEA (em vigor desde 1º/07/2026)</a>, <a href="https://www.gov.br/pt-br/servicos/solicitar-autorizacao-para-voo-de-aeronaves-remotamente-pilotadas">serviço SARPAS no gov.br</a> e <a href="https://www.anac.gov.br/assuntos/legislacao/legislacao-1/portarias/2017/portaria-no-3710-sia-08-11-2017/@@display-file/arquivo_norma/PA2017-3710.pdf">Portaria ANAC nº 3.710/SIA (cabeceiras da pista do aeroporto de Pelotas)</a>. Antes de voar, confira sempre o texto em vigor e o resultado do SARPAS.</p>
+</div></footer>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script src="frz.js"></script>
+<script src="mapa.js"></script>
+</body>
+</html>

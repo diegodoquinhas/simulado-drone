@@ -18,7 +18,8 @@ if(dataEl){
   art.querySelector(".slot").innerHTML=`<div class="exp ${k===0?"ok":"no"}"><strong>${k===0?"Certo!":"Não foi dessa vez."}</strong>${Q[j].e}</div>`;
   if(ans.every(a=>a!==null)){
    const ok=ans.filter(a=>a===0).length, r=document.getElementById("res");
-   r.hidden=false; r.innerHTML=`<b>${ok} de ${Q.length}</b>${ok>=4?"Muito bem. Pode seguir para o próximo módulo.":"Releia as explicações e a página antes de seguir."}`;
+   const pass=+(dataEl.dataset.pass||4);
+   r.hidden=false; r.innerHTML=`<b>${ok} de ${Q.length}</b>${ok>=pass?(dataEl.dataset.ok||"Muito bem. Pode seguir para o próximo módulo."):(dataEl.dataset.no||"Releia as explicações e a página antes de seguir.")}`;
    try{localStorage.setItem("curso-drone-"+mod,ok+"/"+Q.length);}catch(e){}
   }
  });
